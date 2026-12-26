@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mochi, an iPhone and Apple Watch app for Tesla owners</title>
+<meta name="description" content="Every drive on a map, battery health over time and your own maintenance log, plus your car's controls on iPhone and Apple Watch. Coming soon to the App Store.">
+<meta name="theme-color" content="#14263a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mochi: see what the Tesla app leaves out">
+<meta property="og:description" content="Drives, charging, battery health and maintenance on your iPhone and Apple Watch. Coming soon to the App Store.">
+<meta property="og:url" content="https://webdevguyrg.github.io/mochi-app/">
+<meta property="og:image" content="https://webdevguyrg.github.io/mochi-app/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="images/icon.svg" alt="" width="36" height="36">Mochi</a>
+  <nav aria-label="Page">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#features">Features</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#compare">Compare</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <img class="hills far" src="images/hills-far.svg" alt="">
+    <img class="hills mid" src="images/hills-mid.svg" alt="">
+    <img class="hills near" src="images/hills-near.svg" alt="">
+    <div class="car"><img src="images/car.svg" alt="" width="744" height="570"></div>
+  </div>
+  <div class="hero-copy">
+    <h1>See what the Tesla app leaves out.</h1>
+    <p>Every drive on a map, battery health over time and your own maintenance log, plus your car's controls on iPhone and Apple Watch.</p>
+    <!-- When the app is live, change this span to: <a class="store" href="APP STORE LINK">Get Mochi on the App Store</a> -->
+    <span class="store">Coming soon to the App Store</span>
+  </div>
+  <div class="hero-devices">
+    <div class="phone"><img src="images/car-charging.webp" width="640" height="1392" fetchpriority="high" alt="Mochi's Car screen: 64% battery, 210 miles, charging to 80%, with buttons for lock, climate, frunk, trunk, windows, charge port, lights and horn"></div>
+    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 7:57 PM, with climate and lock buttons"></div>
+  </div>
+</section>
+
+<section class="live" id="dashboard">
+  <div class="live-copy">
+    <img class="mark" src="images/mark.svg" alt="" width="764" height="560">
+    <h2>Your drive, live</h2>
+    <p>Shift out of Park and the Mochi icon glows green at the top of the app. One tap opens your dashboard, upright or sideways, with your speed in digits you can read at a glance.</p>
+  </div>
+  <div class="dashboards">
+    <figure>
+      <div class="phone sideways"><img loading="lazy" src="images/dashboard-pro.webp" width="1400" height="646" alt="Pro dashboard, sideways: 72 mph, 68% battery, tire pressures, 11.5 miles in 18 minutes, 253 Wh per mile, an estimated $0.44 of electricity against $1.19 of gas, and arrival at 7:27 PM with 54%"></div>
+      <figcaption><strong>Pro</strong> adds tires, battery temperature, efficiency, and your estimated cost next to a gas car's. Turn each item on or off.</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img loading="lazy" src="images/dashboard-simple.webp" width="640" height="1387" alt="Simple dashboard, upright: 72 mph in very large digits, 68% battery, 11.5 miles this drive, and arrival at 7:30 PM with 54%"></div>
+      <figcaption><strong>Simple</strong> lets your speed fill the screen.</figcaption>
+    </figure>
+  </div>
+  <p class="preview">Shown with sample numbers. Costs are estimates.</p>
+</section>
+
+<section class="parked" id="features">
+  <h2>While it's parked</h2>
+  <div class="steps">
+    <article>
+      <h3>See what's open at a glance</h3>
+      <p>Every button shows its state in words and color. Green is closed or locked. Red means something needs a look.</p>
+      <p>Opening the frunk or trunk asks you first, then checks Face ID.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/car-open.webp" width="640" height="1392" alt="The Car screen with Unlocked and Trunk open shown in red and everything else in green"></figure>
+
+    <article>
+      <h3>Catch the low tire</h3>
+      <p>All four pressures, laid out where they sit on the car, next to the pressure Tesla recommends.</p>
+      <p>Set your charge limit and start or stop charging from the same screen.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/tires.webp" width="640" height="1392" alt="Tire pressures: three tires at 42 to 43 psi in green, front right at 36 psi in red, above the charge limit slider"></figure>
+
+    <article>
+      <h3>Know what charging costs</h3>
+      <p>Enter your price per kWh at home and at Superchargers. Mochi works out what each charge cost and adds it up.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/charging.webp" width="640" height="1392" alt="Charging screen: $16.12 total for 62.3 kWh, with a home charge at $5.12 and a Supercharger stop at $11.00"></figure>
+
+    <article>
+      <h3>Watch the battery age</h3>
+      <p>See how much a full battery holds, week by week, compared with the first reading.</p>
+      <p>Phantom drain shows the charge you lose while the car just sits there.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/battery.webp" width="640" height="1392" alt="Battery screen: 99.5% compared with first reading, a line chart of battery capacity, and charge lost while parked"></figure>
+  </div>
+</section>
+
+<section class="wrist">
+  <h2>Leave your phone inside</h2>
+  <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Lock up, warm the cabin, open the trunk or check the charge from your wrist. Your battery level can sit on the watch face too.</p>
+  <div class="watches">
+    <div class="watch"><img loading="lazy" src="images/watch-controls.webp" width="416" height="496" alt="Watch buttons for flash, windows, port and charging"></div>
+    <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Watch battery gauge at 64% with climate and lock buttons"></div>
+    <div class="watch"><img loading="lazy" src="images/watch-last-drive.webp" width="416" height="496" alt="Last drive on the Watch: Downtown to Home, 11.8 miles, 2.9 kWh"></div>
+  </div>
+</section>
+
+<section class="drives">
+  <div class="drives-copy">
+    <h2>Every drive, on the map</h2>
+    <p>Mochi records each trip with its route, distance, time, energy, efficiency and cost. You don't press anything. It's there after you park.</p>
+    <p>Each month adds up your miles, charging cost, cost per mile and what you saved compared with a gas car. Search for a trip by place or date.</p>
+    <p>You decide what's kept. Delete any trip, set how long maps stay, or turn recording off.</p>
+  </div>
+  <div class="drives-phones">
+    <div class="phone back"><img loading="lazy" src="images/drives.webp" width="640" height="1392" alt="December's drives: 123.7 miles, $16.12 of charging and $0.13 per mile, with $4.25 saved compared with a 30 MPG car, above a list of drives"></div>
+    <div class="phone front"><img loading="lazy" src="images/drive.webp" width="640" height="1392" alt="One drive on a map along a coast: 48.3 miles, 1 hour 9 minutes, 12.4 kWh, 257 Wh per mile, $1.86"></div>
+  </div>
+</section>
+
+<section class="service">
+  <div class="crop"><div class="phone"><img loading="lazy" src="images/service.webp" width="640" height="1392" alt="Maintenance screen: wiper blades overdue by 30 days, tire rotation due in 290 miles, four other items in green"></div></div>
+  <div class="service-copy">
+    <h2>Service that counts down for you</h2>
+    <p>Tires, wipers, filters, washer and brake fluid, on Tesla's recommended intervals for the Model Y.</p>
+    <p>Mark something done and the countdown restarts. Add a comment and the shop's phone number, ready to call next time.</p>
+    <p>Made a mistake? Undo it. The history stays complete.</p>
+  </div>
+</section>
+
+<section class="alerts" id="alerts">
+  <h2>Alerts and savings</h2>
+  <p class="lead">Mochi tells you when your car needs you, and what it saves you.</p>
+  <div class="tiles">
+    <article class="tile wide night">
+      <h3>Someone is near your car</h3>
+      <p>Get an alert on your iPhone and Watch while Sentry Mode is on, with buttons to honk and flash the lights.</p>
+      <img class="tile-car" src="images/car.svg" alt="" width="744" height="570" loading="lazy">
+    </article>
+    <article class="tile">
+      <h3>Alerts you choose</h3>
+      <p>Left unlocked, trunk or window open, charging stopped, low battery, low tire. Each has its own switch.</p>
+    </article>
+    <article class="tile blue">
+      <h3>Savings compared with gas</h3>
+      <p>Set the gas car's MPG. Use your own gas price or the government's weekly average for your area.</p>
+    </article>
+  </div>
+</section>
+
+<section class="all">
+  <h2>Everything in Mochi</h2>
+  <div class="groups">
+    <details open>
+      <summary>Controls</summary>
+      <dl>
+        <div><dt>Lock and unlock</dt><dd>Unlocking on iPhone needs Face ID.</dd></div>
+        <div><dt>Climate</dt><dd>Start it before you leave, and see the temperature inside and out.</dd></div>
+        <div><dt>Frunk and trunk</dt><dd>Open both, and close the trunk. The frunk closes by hand.</dd></div>
+        <div><dt>Windows</dt><dd>Vent them on a hot day, or close them.</dd></div>
+        <div><dt>Charge port and charging</dt><dd>Open the port, start or stop, and set the limit.</dd></div>
+        <div><dt>Sentry Mode</dt><dd>Turn it on or off from your iPhone.</dd></div>
+        <div><dt>Lights and horn</dt><dd>Find your car in a full parking lot.</dd></div>
+        <div><dt>Cameras button</dt><dd>Opens the Tesla app.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>Drives and costs</summary>
+      <dl>
+        <div><dt>Drive log</dt><dd>Route, distance, time, energy, efficiency and cost for each trip.</dd></div>
+        <div><dt>Drive dashboard</dt><dd>Live speed, battery, distance and estimated cost, in a Simple or Pro view.</dd></div>
+        <div><dt>Charging history</dt><dd>Where, when, how much and what it cost.</dd></div>
+        <div><dt>Recording switch</dt><dd>Stop your car from sending its trips whenever you like.</dd></div>
+        <div><dt>Find and delete trips</dt><dd>Search by place or date.</dd></div>
+        <div><dt>Limit on trip maps</dt><dd>Detailed routes delete themselves after the time you set. Totals stay.</dd></div>
+        <div><dt>Monthly summary</dt><dd>Miles, charging cost and cost per mile.</dd></div>
+        <div><dt>Gas savings</dt><dd>Compared with a gas car, at the MPG you set.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>Battery and care</summary>
+      <dl>
+        <div><dt>Charging progress</dt><dd>A live bar with the time it will be done.</dd></div>
+        <div><dt>Battery health</dt><dd>How much a full battery holds, over time.</dd></div>
+        <div><dt>Phantom drain</dt><dd>Charge lost while parked and unplugged.</dd></div>
+        <div><dt>Tire pressure</dt><dd>All four tires, with a warning when one is low.</dd></div>
+        <div><dt>Maintenance countdowns</dt><dd>What's due, by miles or by date.</dd></div>
+        <div><dt>Maintenance history</dt><dd>Comments, phone numbers and undo.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>Watch, widgets and alerts</summary>
+      <dl>
+        <div><dt>Apple Watch app</dt><dd>Battery, range, controls and your last drive.</dd></div>
+        <div><dt>iPhone widgets</dt><dd>Maintenance due next, on your Home Screen and Lock Screen.</dd></div>
+        <div><dt>Battery on the watch face</dt><dd>With the age of the reading.</dd></div>
+        <div><dt>Someone near your car</dt><dd>With honk and flash buttons.</dd></div>
+        <div><dt>Car alerts</dt><dd>Unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <h2>How it compares</h2>
+  <p class="lead">Mochi works alongside the Tesla app and adds what it leaves out.</p>
+  <div class="table" tabindex="0" role="region" aria-label="Comparison of the Tesla app and Mochi">
+  <table>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Tesla app</th><th scope="col">Mochi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Live drive dashboard</th><td class="gap">Shows your speed</td><td>Yes, Simple or Pro</td></tr>
+      <tr><th scope="row">Drive log with maps</th><td class="gap">No</td><td>Yes</td></tr>
+      <tr><th scope="row">Delete a trip</th><td class="gap">No</td><td>Yes</td></tr>
+      <tr><th scope="row">Routes that delete themselves</th><td class="gap">No</td><td>Yes</td></tr>
+      <tr><th scope="row">Battery health over time</th><td class="gap">Latest reading only</td><td>Yes</td></tr>
+      <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes</td></tr>
+      <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
+      <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices</td><td>Yes, your own log with undo</td></tr>
+      <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm or break-in attempt</td><td>Yes</td></tr>
+      <tr><th scope="row">Lock, climate and trunks</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Left unlocked alert</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Live cameras</th><td>Yes, with a paid plan</td><td>Opens the Tesla app</td></tr>
+      <tr><th scope="row">Price</th><td>Free</td><td>Not set yet</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Mochi isn't out yet, so its column shows what it's being built to do at launch. Tesla's column was checked December 25, 2026, using the Tesla app's App Store listing and published coverage of it. "No" means we found no sign of it in the app. The battery reading isn't on every car. Features and prices change, so check with Tesla.</p>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <details><summary>When can I get it?</summary><p>There's no date yet. Mochi is being tested now, and the App Store link will appear on this page.</p></details>
+  <details><summary>Is Mochi made by Tesla?</summary><p>No. Mochi is an independent app. It connects through Tesla's official service for outside apps.</p></details>
+  <details><summary>Does Mochi see my Tesla password?</summary><p>No. You sign in on Tesla's own page. Then you add a key to your car so it accepts Mochi's controls.</p></details>
+  <details><summary>Will it drain my battery?</summary><p>Checking on your car never wakes it. If it's asleep, you see the last reading and how old it is. Pressing a control does wake it.</p></details>
+  <details><summary>What does it need?</summary><p>An iPhone with iOS 18 or later. The Watch app needs watchOS 11 or later. Maintenance intervals are for the Model Y.</p></details>
+</section>
+
+<section class="end">
+  <img src="images/car.svg" alt="" width="744" height="570" loading="lazy">
+  <h2>Mochi is on its way.</h2>
+  <span class="store">Coming soon to the App Store</span>
+</section>
+
+</main>
+
+<footer>
+  <p>Mochi is an independent app. It isn't affiliated with or endorsed by Tesla, Inc. Tesla and Model Y are trademarks of Tesla, Inc. Apple Watch, iPhone and App Store are trademarks of Apple Inc.</p>
+  <p>Screens show sample data from a pretend car.</p>
+</footer>
+</body>
+</html>
