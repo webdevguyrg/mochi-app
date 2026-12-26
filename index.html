@@ -81,8 +81,8 @@
     <a class="store" href="#notify">Get notified at launch</a>
   </div>
   <div class="hero-devices">
-    <div class="phone"><img src="images/car-charging.webp" width="640" height="1392" fetchpriority="high" alt="Mochi's Car screen: the dashboard icon in gray while parked, 64% battery, 210 miles, charging to 80%, with buttons for lock, climate, frunk, trunk, windows, charge port, lights and horn"></div>
-    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 9:57 PM, with climate and lock buttons"></div>
+    <div class="phone"><img src="images/car-charging.webp" width="640" height="1392" fetchpriority="high" alt="Mochi's Car screen: the car's status, Charging, at the top, the dashboard icon in gray while parked, 64% battery, 210 miles, charging to 80%, and round favorite buttons for lock, climate, frunk and trunk"></div>
+    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 9:57 PM, and Charging, with climate and lock buttons"></div>
   </div>
 </section>
 
@@ -110,30 +110,38 @@
   <div class="steps">
     <article>
       <h3>See what's open at a glance</h3>
-      <p>Every button shows its state in words and color. Green is closed or locked. Red means something needs a look.</p>
+      <p>The top line says if your car is parked, driving, charging or asleep. Below it, every button shows its state in words and color. Red means something needs a look.</p>
       <p>Opening the frunk or trunk asks you first, then checks Face ID.</p>
     </article>
-    <figure class="phone"><img loading="lazy" src="images/car-open.webp" width="640" height="1392" alt="The Car screen with Unlocked and Trunk open shown in red and everything else in green"></figure>
+    <figure class="phone"><img loading="lazy" src="images/car-open.webp" width="640" height="1392" alt="The Car screen with the status Parked at the top, Unlocked and Trunk open in red, Frunk closed in green, and climate off in gray"></figure>
 
     <article>
       <h3>Catch the low tire</h3>
       <p>All four pressures, laid out where they sit on the car, next to the pressure Tesla recommends.</p>
-      <p>Set your charge limit and start or stop charging from the same screen.</p>
+      <p>Set your charge limit, start charging now, or schedule it for the cheapest hours.</p>
     </article>
-    <figure class="phone"><img loading="lazy" src="images/tires.webp" width="640" height="1392" alt="Tire pressures: three tires at 42 to 43 psi in green, front right at 36 psi in red, above the charge limit slider"></figure>
+    <figure class="phone"><img loading="lazy" src="images/tires.webp" width="640" height="1392" alt="Tire pressures: three tires at 42 to 43 psi in green, front right at 36 psi in red, below the charge limit and schedules"></figure>
 
     <article>
       <h3>Get in when it's just right</h3>
-      <p>Set the exact cabin temperature, heat each seat and defrost the windshield before you leave.</p>
+      <p>Set the exact cabin temperature, heat each seat and defrost the windshield. Or set a schedule, and the car is ready when you are.</p>
       <p>Dog Mode and Camp Mode are one tap away. Nothing in Mochi can end Dog Mode until you confirm.</p>
     </article>
-    <figure class="phone"><img loading="lazy" src="images/comfort.webp" width="640" height="1392" alt="Dog Mode on, with buttons for Camp Mode, defrost and Valet Mode, above a cabin temperature of 72 degrees and heat levels for five seats"></figure>
+    <figure class="phone"><img loading="lazy" src="images/comfort.webp" width="640" height="1392" alt="The Climate section: 72 degrees, Dog Mode on, buttons for Camp Mode and defrost, and a heater for each of five seats, with the front two on"></figure>
+
+    <article>
+      <h3>Know where it's parked</h3>
+      <p>See your car's address on a map, and how long ago it was there. Tap to open it in Maps.</p>
+      <p>Going somewhere? Find the place on your iPhone and send it to the car.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/location.webp" width="640" height="1392" alt="A map with the car's marker at Kennedy Space Center, below closed sections that show climate off, locked, an 80% charge limit, Sentry off and one low tire"></figure>
 
     <article>
       <h3>Put your buttons first</h3>
-      <p>Show, hide and drag the buttons and sections on your main screen. Buttons for something your car doesn't have stay hidden.</p>
+      <p>Pick your favorite buttons for the top of the main screen and drag them into order. Everything else waits in sections that open with a tap, and a closed one still shows what matters.</p>
+      <p>Buttons for something your car doesn't have stay hidden.</p>
     </article>
-    <figure class="phone"><img loading="lazy" src="images/arrange.webp" width="640" height="1392" alt="Main screen settings: a list of buttons, each with a switch and a handle to drag it"></figure>
+    <figure class="phone"><img loading="lazy" src="images/arrange.webp" width="640" height="1392" alt="Favorites settings: a list of buttons, each with a switch and a handle to drag it, with lock, climate, frunk and trunk on"></figure>
 
     <article>
       <h3>Know what charging costs</h3>
@@ -155,7 +163,7 @@
   <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Lock up, set the cabin temperature, turn on Dog Mode or check the charge from your wrist. Your battery level can sit on the watch face too.</p>
   <div class="watches">
     <div class="watch"><img loading="lazy" src="images/watch-modes.webp" width="416" height="496" alt="Watch buttons for Dog Mode, Camp Mode and defrost, with Dog Mode on"></div>
-    <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Watch battery gauge at 64% with climate and lock buttons"></div>
+    <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Watch battery gauge at 64%, with the status Charging, and climate and lock buttons"></div>
     <div class="watch"><img loading="lazy" src="images/watch-climate.webp" width="416" height="496" alt="Cabin temperature on the Watch, set to 72 degrees, with 78 degrees inside now"></div>
   </div>
 </section>
@@ -209,6 +217,8 @@
     <details open>
       <summary>Controls</summary>
       <dl>
+        <div><dt>Car status</dt><dd>Parked, driving, charging, asleep or offline, with the age of the reading.</dd></div>
+        <div><dt>Wake button</dt><dd>Wake a sleeping car when you want a fresh reading.</dd></div>
         <div><dt>Lock and unlock</dt><dd>Unlocking on iPhone needs Face ID.</dd></div>
         <div><dt>Frunk and trunk</dt><dd>Open both, and close the trunk. The frunk closes by hand.</dd></div>
         <div><dt>Windows</dt><dd>Vent them on a hot day, or close them.</dd></div>
@@ -216,8 +226,12 @@
         <div><dt>Sentry Mode</dt><dd>Turn it on or off from your iPhone.</dd></div>
         <div><dt>Lights and horn</dt><dd>Find your car in a full parking lot.</dd></div>
         <div><dt>Valet Mode</dt><dd>Pick a four-digit PIN each time.</dd></div>
-        <div><dt>Your own main screen</dt><dd>Show, hide and drag buttons and sections.</dd></div>
+        <div><dt>Your own main screen</dt><dd>Favorite buttons on top, and sections you can show, hide and drag.</dd></div>
         <div><dt>Car name</dt><dd>Rename your car from the app.</dd></div>
+        <div><dt>Address and map</dt><dd>See where your car is, and open it in Maps.</dd></div>
+        <div><dt>Send a place to the car</dt><dd>Search on your iPhone and send it to the car's map.</dd></div>
+        <div><dt>Charging and preheating schedules</dt><dd>Charge at the cheapest hours and leave in a warm car.</dd></div>
+        <div><dt>Software updates</dt><dd>Install one now, schedule it for 2 AM, or cancel it.</dd></div>
         <div><dt>Cameras button</dt><dd>Opens the Tesla app.</dd></div>
       </dl>
     </details>
@@ -259,7 +273,7 @@
     <details>
       <summary>Watch, widgets and alerts</summary>
       <dl>
-        <div><dt>Apple Watch app</dt><dd>Battery, range, controls and your last drive.</dd></div>
+        <div><dt>Apple Watch app</dt><dd>Status, battery, range, controls and your last drive.</dd></div>
         <div><dt>Comfort from your wrist</dt><dd>Cabin temperature, Dog Mode, Camp Mode and defrost.</dd></div>
         <div><dt>Watch buttons you choose</dt><dd>Turn each one on or off.</dd></div>
         <div><dt>Battery on the watch face</dt><dd>With the age of the reading.</dd></div>
@@ -270,9 +284,8 @@
     <details open>
       <summary>Coming soon</summary>
       <dl>
-        <div><dt>Charging and preheating schedules</dt><dd>Charge at the cheapest hours and leave in a warm car.</dd></div>
-        <div><dt>Send an address to your car</dt><dd>Then trips with several stops, or just a Supercharger.</dd></div>
-        <div><dt>Software updates</dt><dd>See, schedule or cancel them, and read what changed.</dd></div>
+        <div><dt>Trips with several stops</dt><dd>Or just the way to a Supercharger.</dd></div>
+        <div><dt>Release notes</dt><dd>Read what changed in a software update.</dd></div>
         <div><dt>Cooled seats and heated steering wheel</dt><dd>On cars that have them.</dd></div>
         <div><dt>Charging speed</dt><dd>How fast the car is charging right now.</dd></div>
         <div><dt>Nearby chargers</dt><dd>Find one close to your car.</dd></div>
@@ -306,11 +319,13 @@
       <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes</td></tr>
       <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
       <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices</td><td>Yes, your own log with undo</td></tr>
-      <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, every button and section</td></tr>
+      <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, favorites, buttons and sections</td></tr>
       <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm or break-in attempt</td><td>Yes</td></tr>
       <tr><th scope="row">Lock, trunks and windows</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Cabin temperature and heated seats</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Dog, Camp and Valet Mode</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Location, navigation and schedules</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Install software updates</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
@@ -331,7 +346,7 @@
   <details><summary>Does the Apple Watch app work without my iPhone?</summary><p>Yes, as long as the Watch has Wi&#8209;Fi or cellular.</p></details>
   <details><summary>Is Mochi made by Tesla?</summary><p>No. Mochi is an independent app. It connects through Tesla's official service for outside apps.</p></details>
   <details><summary>Does Mochi see my Tesla password?</summary><p>No. You sign in on Tesla's own page. Then you add a key to your car so it accepts Mochi's controls.</p></details>
-  <details><summary>Will it drain my battery?</summary><p>Checking on your car never wakes it. If it's asleep, you see the last reading and how old it is. Pressing a control does wake it.</p></details>
+  <details><summary>Will it drain my battery?</summary><p>Checking on your car never wakes it. If it's asleep, you see the last reading and how old it is. Pressing Wake or a control does wake it.</p></details>
   <details><summary>What does it need?</summary><p>An iPhone with iOS 18 or later. The Watch app needs watchOS 11 or later. Maintenance intervals are for the Model Y.</p></details>
 </section>
 
