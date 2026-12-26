@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c0235839">
+<link rel="stylesheet" href="style.css?v=be64ff57">
 <script src="script.js?v=974d661e" defer></script>
 <script type="application/ld+json">
 {
@@ -172,9 +172,9 @@
 <section class="drives">
   <div class="drives-copy">
     <h2>Every drive, on the map</h2>
-    <p>Mochi records each trip with its route, distance, time, energy, efficiency and cost. You don't press anything. It's there after you park.</p>
+    <p>Turn on recording once, and Mochi logs each trip with its route, distance, time, energy, efficiency and cost. It's there after you park.</p>
     <p>Each month adds up your miles, charging cost, cost per mile and what you saved compared with a gas car. Search for a trip by place or date.</p>
-    <p>You decide what's kept. Delete any trip, set how long maps stay, or turn recording off.</p>
+    <p>You decide what's kept. Delete any trip, set how long maps stay, or turn recording off. Charging costs and battery history need it on too.</p>
   </div>
   <div class="drives-phones">
     <div class="phone back"><img loading="lazy" src="images/drives.webp" width="640" height="1392" alt="December's drives: 123.7 miles, $16.12 of charging and $0.13 per mile, with $4.25 saved compared with a 30 MPG car, above a list of drives"></div>
@@ -356,9 +356,14 @@
   </dl>
   <div class="limits">
     <article class="tile">
-      <h3>What we can't promise</h3>
-      <p>To control your car, Mochi's server has to keep your Tesla sign-in and its own key to the car. Whoever runs the server could technically use them.</p>
-      <p>And no online service can rule out a break-in.</p>
+      <h3>What Mochi can access</h3>
+      <p>Tesla decides how apps connect, and you hold the controls.</p>
+      <ul>
+        <li><strong>You approve it</strong> on Tesla's own page.</li>
+        <li><strong>You add its key.</strong> Most cars ignore Mochi until then.</li>
+        <li><strong>No camera video</strong> or iPhone location goes to its server.</li>
+      </ul>
+      <p>To work, the server keeps the access you gave it, never your password, and its own key. So the person running it could technically see and control your car. Like any online service, it can't be risk-free.</p>
     </article>
     <article class="tile cutoff">
       <h3>You can always cut Mochi off</h3>
@@ -381,7 +386,7 @@
   <details><summary>Is Mochi made by Tesla?</summary><p>No. Mochi is an independent app. It connects through Tesla's official service for outside apps.</p></details>
   <details><summary>Does Mochi see my Tesla password?</summary><p>No. You sign in on Tesla's own page. Then you add a key to your car so it accepts Mochi's controls.</p></details>
   <details><summary>Will it drain my battery?</summary><p>Checking on your car never wakes it. If it's asleep, you see the last reading and how old it is. Pressing Wake or a control does wake it.</p></details>
-  <details><summary>What does it need?</summary><p>An iPhone with iOS 18 or later. The Watch app needs watchOS 11 or later. Maintenance intervals are for the Model Y.</p></details>
+  <details><summary>What does it need?</summary><p>An iPhone with iOS 18 or later, and a Tesla you own. Being added as a driver isn't enough yet. The Watch app needs watchOS 11 or later. Maintenance intervals are for the Model Y. Some older Model S and X cars can't be controlled by other apps or record trips.</p></details>
 </section>
 
 <section class="end" id="notify">

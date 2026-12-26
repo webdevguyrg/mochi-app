@@ -207,11 +207,13 @@ tbody tr:last-child td:last-child { border-radius: 0 0 20px 20px; }
 .security dl { gap: 32px 48px; margin-top: 48px; padding: 0; }
 .security dt { font: 500 1.375rem/1.3 var(--display); }
 .security dd { margin-top: 6px; max-width: 48ch; }
-.limits { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; margin-top: 56px; }
-.cutoff { padding-right: 290px; background: linear-gradient(100deg, var(--panel) 40%, #2f6673); }
-.cutoff ol { display: grid; gap: 14px; margin-top: 20px; padding-left: 1.3em; }
-.cutoff li { padding-left: 6px; }
-.key { position: absolute; right: 70px; top: calc(50% - 147px); width: 170px; rotate: 24deg; }
+.limits { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.cutoff { padding-right: 240px; background: linear-gradient(100deg, var(--panel) 40%, #2f6673); }
+.limits ol, .limits ul { display: grid; gap: 14px; margin-top: 20px; padding-left: 1.3em; }
+.limits ul { gap: 8px; margin: 14px 0 18px; }
+.limits li { padding-left: 6px; }
+.limits p { max-width: 62ch; }
+.key { position: absolute; right: 56px; top: calc(50% - 147px); width: 170px; rotate: 24deg; }
 @media (max-width: 1099px) {
   .limits { grid-template-columns: 1fr; }
   .cutoff { min-height: 270px; }
