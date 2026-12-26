@@ -134,7 +134,6 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .sideways { width: 100%; padding: 1.5%; border-radius: 7.6% / 16%; }
 .sideways img { border-radius: 6.4% / 13.6%; }
 .sideways::after { top: 50%; left: 2.6%; width: 1.9%; height: 27%; translate: 0 -50%; }
-.live .preview { margin: 48px auto 0; max-width: none; text-align: center; font-size: .9375rem; }
 
 .parked p, .wrist p, .drives p, .service p, .tile p, .questions p { color: var(--mist); }
 .steps { display: grid; justify-items: center; gap: 40px; max-width: 1180px; margin: 56px auto 0; }
