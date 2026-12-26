@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=be64ff57">
+<link rel="stylesheet" href="style.css?v=0c85018e">
 <script src="script.js?v=974d661e" defer></script>
 <script type="application/ld+json">
 {
@@ -343,12 +343,15 @@
 
 <section class="security" id="security">
   <h2>How Mochi protects your car</h2>
-  <p class="lead">You sign in with Tesla, you choose if trips are recorded, and you can cut Mochi off at any time.</p>
+  <ul class="pledges">
+    <li><h3>Your password stays with Tesla</h3><p>You sign in on Tesla's own page. Mochi never sees or stores your password.</p></li>
+    <li><h3>Encrypted on the way</h3><p>Your iPhone, your Watch and your car connect to Mochi's server with TLS 1.2 or newer.</p></li>
+    <li><h3>Encrypted in storage</h3><p>The server's disk, which holds Mochi's data, is encrypted with AES&#8209;256.</p></li>
+    <li><h3>Take back access anytime</h3><p>Remove Mochi from your car and your Tesla account whenever you like.</p></li>
+  </ul>
   <dl>
-    <div><dt>Your password stays with Tesla</dt><dd>You sign in on Tesla's own page. Mochi never sees your password.</dd></div>
-    <div><dt>Tesla's official service</dt><dd>Mochi connects the way Tesla provides for outside apps, with permissions you approve and can take back.</dd></div>
+    <div><dt>Tesla's official service</dt><dd>Mochi connects the way Tesla provides for outside apps, with permissions you approve.</dd></div>
     <div><dt>Opening the car needs you</dt><dd>On iPhone, unlocking, opening a trunk, venting the windows and Valet Mode need Face ID, Touch ID or your passcode. Apple Watch must be unlocked and on your wrist, or it asks for its passcode.</dd></div>
-    <div><dt>Encrypted on the way</dt><dd>Your iPhone, your Watch and your car all use encrypted connections to Mochi's server.</dd></div>
     <div><dt>Kept apart from other people</dt><dd>The server checks every request, so people using Mochi can't see or control each other's cars.</dd></div>
     <div><dt>You decide about trips</dt><dd>Mochi records drives only if you turn it on. Delete one trip, let routes delete themselves, or delete all your data. Earlier backups may still have a copy.</dd></div>
     <div><dt>If you lose your iPhone</dt><dd>Sign in on another iPhone and sign out your other devices. The lost one can't reach your car through Mochi until someone signs in with Tesla again.</dd></div>
@@ -356,21 +359,21 @@
   </dl>
   <div class="limits">
     <article class="tile">
-      <h3>What Mochi can access</h3>
-      <p>Tesla decides how apps connect, and you hold the controls.</p>
+      <h3>You decide if Mochi gets access</h3>
+      <p>To show your car's status and carry out your taps, Mochi's server needs access to your car.</p>
       <ul>
         <li><strong>You approve it</strong> on Tesla's own page.</li>
-        <li><strong>You add its key.</strong> Most cars ignore Mochi until then.</li>
+        <li><strong>You add its key.</strong> Most cars ignore its controls until then.</li>
         <li><strong>No camera video</strong> or iPhone location goes to its server.</li>
       </ul>
-      <p>To work, the server keeps the access you gave it, never your password, and its own key. So the person running it could technically see and control your car. Like any online service, it can't be risk-free.</p>
+      <p>As with any service that works this way, whoever runs the server has the technical ability to use that access.</p>
     </article>
     <article class="tile cutoff">
       <h3>You can always cut Mochi off</h3>
       <p>Two steps, and you don't need us for either.</p>
       <ol>
-        <li><strong>Delete Mochi's key</strong> on the car's screen, under Controls &gt; Locks.</li>
-        <li><strong>Remove Mochi's access</strong> in your Tesla account.</li>
+        <li><strong>Delete Mochi's key</strong> on the car's screen, under Controls&nbsp;&gt;&nbsp;Locks.</li>
+        <li><strong>Remove Mochi's access</strong> in your Tesla account. Tesla says this can take a couple of hours.</li>
       </ol>
       <img class="key" src="images/key.svg" alt="" width="170" height="295" loading="lazy">
     </article>
