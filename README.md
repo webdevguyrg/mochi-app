@@ -11,6 +11,7 @@ Plain HTML, CSS and a little JavaScript. There's nothing to build or install.
 | `index.html` | All of the text, plus the titles and structured data for search engines |
 | `style.css` | The design, including the parallax, which is CSS only |
 | `script.js` | The phone that follows the text, and sending the launch form |
+| `stamp.sh` | Run it before committing a change to a stylesheet or the script. It gives them a new address, so browsers never mix a new page with an old copy |
 | `images/`, `fonts/` | Screenshots, drawings and the Jost font with its license |
 | `robots.txt`, `sitemap.xml` | For search engines. Change the date in the sitemap when the page changes |
 
