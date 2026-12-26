@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Set up Mochi: guide for beta testers</title>
+<meta name="theme-color" content="#0c1826">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the steps</a>
+<header class="nav">
+  <a class="brand" href="../"><img src="../images/icon.svg" width="36" height="36" alt="">Mochi</a>
+  <nav aria-label="Guide"><a href="#iphone">iPhone</a><a href="#watch">Watch</a><a href="#help">Help</a></nav>
+</header>
+<main class="guide" id="guide">
+  <h1>Set up Mochi</h1>
+  <p class="lead">Thanks for testing. Follow the steps in order on your iPhone, then add your Apple Watch.</p>
+  <p class="trust"><strong>Testing isn't open yet.</strong> You can read ahead, but Mochi can't be installed until you get your personal invite link.</p>
+
+  <section id="before">
+    <h2>Before you start</h2>
+    <ul class="needs">
+      <li>An iPhone with <strong>iOS 18</strong> or later.</li>
+      <li>The <strong>Tesla app</strong> on the same iPhone, signed in as the car's <strong>owner</strong>. If someone else added you as a driver, Mochi can't use that car yet.</li>
+      <li>A car in Tesla's North America or Asia-Pacific region.</li>
+      <li>Your <strong>personal invite link</strong>. It works once, for 14 days.</li>
+      <li>To be next to your car, with your key card, when you add Mochi's key. <span class="confirming">We're still confirming if you need both.</span></li>
+      <li>For the Watch: an Apple Watch with <strong>watchOS 11</strong> or later, paired with this iPhone. You can skip the Watch.</li>
+    </ul>
+    <p class="trust"><strong>Only join if you trust the person who invited you.</strong> They run the server Mochi uses, so they could technically see where your car is, and control or unlock it. Read <a href="#data">what Mochi keeps</a>.</p>
+  </section>
+
+  <section id="iphone">
+    <h2>On your iPhone</h2>
+    <ol class="guide-steps">
+      <li>
+        <h3>Install TestFlight</h3>
+        <p>TestFlight is Apple's free app for trying apps before they're released. Get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight from the App Store</a>.</p>
+      </li>
+      <li>
+        <h3>Install Mochi</h3>
+        <p>Open your invite link on this iPhone. On the page that says "You're invited to Mochi", tap <strong>Install Mochi</strong>. TestFlight opens. Tap <strong>Accept</strong>, then <strong>Install</strong>.</p>
+      </li>
+      <li>
+        <h3>Open your invitation</h3>
+        <p>Go back to the invite page and tap <strong>Open my invitation</strong>.</p>
+        <p class="check">Mochi opens and shows "Your invite is ready".</p>
+        <img class="shot" src="invite.webp" width="640" height="1104" loading="lazy" alt="Mochi's first screen, with Your invite is ready above the Sign in with Tesla button">
+      </li>
+      <li>
+        <h3>Sign in with Tesla</h3>
+        <p>Tap <strong>Sign in with Tesla</strong>. Tesla's own page opens. Check that the address is <strong>auth.tesla.com</strong> before you type your password. Mochi never gets your password.</p>
+        <p>Tesla then lists what Mochi asks for. Leave everything on, because Mochi needs all of it:</p>
+        <ul>
+          <li><strong>Vehicle information</strong> for battery, tires, doors and climate.</li>
+          <li><strong>Vehicle location</strong> for the map and your drives.</li>
+          <li><strong>Vehicle commands</strong> for locking and the other controls.</li>
+          <li><strong>Charging management</strong> for starting, stopping and scheduling charging.</li>
+        </ul>
+        <p>If you have several cars, choose one. You can switch later in Settings &gt; <strong>Your cars</strong>.</p>
+        <p class="confirming">We're still confirming this step, so what you see may differ a little.</p>
+      </li>
+      <li>
+        <h3>Add Mochi's key</h3>
+        <p>The key lets Mochi control your car. Tap <strong>Open the Tesla app</strong>, approve the key there and come back to Mochi, which checks by itself.</p>
+        <p>If it says "Not added yet", wait a minute and tap <strong>Check again</strong>. If you tap <strong>Later</strong>, setup ends there. You can see your car but not control it, until you tap <strong>Add Mochi's key</strong> on the Car screen.</p>
+        <p class="confirming">We're still confirming this step, so what you see may differ a little.</p>
+        <p>Some older cars don't use a key. Tap <strong>Continue</strong> instead.</p>
+        <p class="check">On the car's screen, Controls &gt; Locks lists the new key.</p>
+        <img class="shot" src="key.webp" width="640" height="1391" loading="lazy" alt="The Add Mochi's key screen, with the buttons Open the Tesla app, Check again and Later">
+      </li>
+      <li>
+        <h3>Choose if Mochi records your trips</h3>
+        <p>Mochi asks this once the key is added. Tap <strong>Record my trips</strong> for drive maps, charging costs and battery history. Or tap <strong>Not now</strong>. You can change this any time in Settings.</p>
+        <p>Recording needs car software 2024.26 or later, or 2025.20 on a Model S or X with an Intel processor. A Model S or X from 2018 or earlier can only record with Tesla's infotainment upgrade. If your car doesn't use a key, try turning on recording in Settings.</p>
+      </li>
+      <li>
+        <h3>Try one control</h3>
+        <p>The Car screen now shows your own battery level. Stand where you can see the car and tap <strong>Lock</strong> or <strong>Unlock</strong>. These buttons work on your real car, so be next to it the first time you try each one.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="watch">
+    <h2>On your Apple Watch</h2>
+    <p>Finish the iPhone steps first.</p>
+    <ol class="guide-steps">
+      <li>
+        <h3>Install Mochi on the Watch</h3>
+        <p>Mochi may already be there. If it isn't, open the <strong>Watch</strong> app on your iPhone, scroll down to Mochi and tap <strong>Install</strong>.</p>
+      </li>
+      <li>
+        <h3>Open it</h3>
+        <p>Keep your iPhone close and open Mochi on the Watch. It connects by itself.</p>
+        <p class="check">The Watch shows the same battery level as your iPhone.</p>
+        <img class="shot small" src="watch.webp" width="324" height="394" loading="lazy" alt="Mochi on Apple Watch with the battery level, range, and climate and lock buttons">
+      </li>
+      <li>
+        <h3>Put your battery on the watch face</h3>
+        <p>Touch and hold the watch face and tap <strong>Edit</strong>. Swipe left to the complications, tap a spot, then choose <strong>Mochi</strong> and <strong>Battery</strong>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="help">
+    <h2>If something doesn't work</h2>
+    <div class="groups">
+      <details><summary>"This Tesla account needs a working invite"</summary><p>Open your invite link on this iPhone again. Each link works once, for 14 days. If yours was used or is too old, ask the person who invited you for a new one.</p></details>
+      <details><summary>"This Tesla account doesn't own a car"</summary><p>Sign in as the car's owner. Being added as a driver isn't enough.</p></details>
+      <details><summary>"Signing in didn't work" or "Mochi's server is busy"</summary><p>Wait a minute, then tap <strong>Sign in with Tesla</strong> again. Do the same if you closed Tesla's page by accident.</p></details>
+      <details><summary>"Mochi can't control your car yet"</summary><p>The key is missing. Tap <strong>Add Mochi's key</strong> on the Car screen. Some older Model S and X cars don't take commands from other apps. They show battery, range and status only.</p></details>
+      <details><summary>The car stays Asleep</summary><p>Tap <strong>Wake</strong> and wait a minute. A parked car without a signal, such as in an underground garage, also shows Asleep. Mochi can't reach it until it has a signal again.</p></details>
+      <details><summary>The Watch says to open Mochi on your iPhone</summary><p>Open Mochi on the iPhone and finish signing in. Keep the two close together until the Watch shows your car.</p></details>
+      <details><summary>"Mochi has reached this month's limit for your car"</summary><p>Tesla charges for each car's use, so testing has a limit. Mochi works again on the 1st. The Tesla app still works.</p></details>
+      <details><summary>Service reminders say Overdue</summary><p>Mochi counts from 0 miles and uses Model Y intervals. Mark the work you've already had done, and check your own car's manual.</p></details>
+      <details><summary>Mochi says the beta has expired</summary><p>Each test version works for up to 90 days. Open TestFlight and tap <strong>Update</strong>.</p></details>
+      <details><summary>You lost your iPhone</summary><p>Sign in on another iPhone, then use Settings &gt; <strong>Sign out my other devices</strong>.</p></details>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>What Mochi keeps</h2>
+    <p>Mochi stores your data on a server run by the person who invited you.</p>
+    <dl>
+      <div><dt>Always</dt><dd>Your Tesla sign-in (never your password), your car's name, VIN, last status and last place, the name on your invite, your Tesla account's ID, and where to send alerts.</dd></div>
+      <div><dt>Only if you record trips</dt><dd>Your drives with their routes, charging, battery, tires and temperatures. Also when locks, doors, windows or Sentry Mode change, when someone is in the driver's seat, and whether the car is at home or work. It stays until you delete it. You can set a shorter time for trip maps.</dd></div>
+      <div><dt>Who can see it</dt><dd>In the app, the person who invited you sees only your name, how many cars you use, when you joined and what your use costs. But they run the server, so they could technically open everything on it, see where your car is, and control or unlock it. Only join if you trust them. Other people using Mochi can't see any of it.</dd></div>
+      <div><dt>Tesla and Apple</dt><dd>Tesla also handles what is sent to and from the car. Apple turns places into addresses.</dd></div>
+    </dl>
+  </section>
+
+  <section id="feedback">
+    <h2>Tell us what you find</h2>
+    <p>In TestFlight, tap Mochi, then <strong>Send Beta Feedback</strong>. Say what you tapped and what you expected. Before you add a screenshot, cover your address, trip maps and license plate.</p>
+  </section>
+
+  <section id="stop">
+    <h2>Stop testing</h2>
+    <p>You can leave at any time. Do all three steps.</p>
+    <ol class="guide-steps">
+      <li><h3>Delete your data</h3><p>In Mochi, open Settings and tap <strong>Delete my data</strong>. This deletes everything about you on the server. Backups made earlier may still have it. Then a Tesla page opens, where you remove Mochi's access to your account.</p></li>
+      <li><h3>Remove the key</h3><p>On the car's screen, open Controls &gt; <strong>Locks</strong> and delete Mochi's key. It stays in the car until you do.</p></li>
+      <li><h3>Leave the test</h3><p>In TestFlight, tap Mochi, then <strong>Stop Testing</strong>. Then delete Mochi from your iPhone.</p></li>
+    </ol>
+  </section>
+</main>
+<footer><p>Mochi is an independent app. It isn't made or endorsed by Tesla.</p></footer>
+</body>
+</html>
