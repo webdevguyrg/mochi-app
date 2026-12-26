@@ -35,7 +35,7 @@ The access key in `index.html` is meant to be public. If the page ever uses anot
 
 ## When the app is on the App Store
 
-Follow the comment above the first button in `index.html`, and update the "Coming soon" wording, the price in the comparison table and the note below it.
+Follow the comment above the first button in `index.html`, and update the "Get notified at launch" wording, the price in the comparison table and the note below it.
 
 ## Screenshots
 
