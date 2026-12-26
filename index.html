@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33bb3de9">
+<link rel="stylesheet" href="style.css?v=f07e65ca">
 <script src="script.js?v=974d661e" defer></script>
 <script type="application/ld+json">
 {
@@ -162,26 +162,52 @@
 <section class="widgets" id="widgets">
   <div class="widgets-copy">
     <h2>Your Tesla on your Home Screen</h2>
-    <p>See battery, range, locks and what's open without opening an app. Lock up, start the climate, flash or honk right from the widget, once your iPhone is unlocked.</p>
-    <p>Unlock, trunk, frunk and windows open Mochi first, so it can check that it's you or ask if you're sure.</p>
+    <p>The wide widget has four pages, and a tap on its edge switches between them. See your car, use its buttons, find where you parked or check for weather warnings.</p>
+    <p>Lock up, start the climate or defrost, turn on Sentry Mode, flash or honk right from the widget, once your iPhone is unlocked.</p>
+    <p>Unlock, trunk, frunk, windows and charge port open Mochi first, so it can check that it's you or ask if you're sure.</p>
   </div>
   <div class="shelf">
-    <figure class="wide">
-      <img loading="lazy" src="images/widget-wide.webp" width="1006" height="466" alt="Wide widget: 72% battery, 236 miles, parked, locked, trunks and windows closed, with buttons for unlock, climate, trunk and flash">
-      <figcaption><strong>Wide</strong> has room for three lines and four buttons.</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="images/widget-driving.webp" width="466" height="466" alt="Small widget: 64% battery, about 210 miles, driving, locked, with a lock button">
-      <figcaption><strong>Small</strong> has two lines and one button.</figcaption>
-    </figure>
-    <figure>
-      <img loading="lazy" src="images/widget-open.webp" width="466" height="466" alt="Small widget with warnings in red: 27% battery, about 88 miles, parked and unlocked">
-      <figcaption><strong>Red</strong> means something needs a look.</figcaption>
-    </figure>
-    <figure class="edit">
-      <div class="phone"><img loading="lazy" src="images/widget-edit.webp" width="640" height="1392" alt="The Edit Widget screen, with a choice for each line and each button"></div>
-      <figcaption><strong>You choose</strong> every line and button.</figcaption>
-    </figure>
+    <div class="pair">
+      <figure class="wide">
+        <img loading="lazy" src="images/widget-car.webp" width="1006" height="466" alt="Wide widget, car page: 79% battery, Sentry Mode on, 236 miles, parked, locked, trunks and windows closed, with buttons for unlock, climate, trunk and flash">
+        <figcaption><strong>Your car</strong> at a glance, with three lines and four buttons.</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="images/widget-small.webp" width="466" height="466" alt="Small widget: 79% battery, 236 miles, parked, locked, Sentry Mode on, with a lock button">
+        <figcaption><strong>Small</strong> has two lines and one button.</figcaption>
+      </figure>
+    </div>
+    <div class="pair">
+      <figure>
+        <img loading="lazy" src="images/widget-open.webp" width="466" height="466" alt="Small widget with warnings in red: 14% battery, 42 miles, parked and unlocked">
+        <figcaption><strong>Red</strong> means something needs a look.</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="images/widget-buttons.webp" width="1006" height="466" alt="Wide widget, buttons page: frunk, windows, honk, wake, climate off, defrost, Sentry on and charge port">
+        <figcaption><strong>Up to eight more buttons</strong> on the second page.</figcaption>
+      </figure>
+    </div>
+    <div class="pair">
+      <figure class="wide">
+        <img loading="lazy" src="images/widget-map.webp" width="1006" height="466" alt="Wide widget, map page: a parked car on a map with its address, when it was seen there, and a Directions button">
+        <figcaption><strong>Where you parked,</strong> with directions back to your car.</figcaption>
+      </figure>
+      <figure class="edit">
+        <div class="frame"><img loading="lazy" src="images/widget-edit.webp" width="916" height="687" alt="The Edit Widget screen, with a choice for each button on the second page"></div>
+        <figcaption><strong>You choose</strong> every line and button.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="controls" id="controls">
+  <div class="frame"><img loading="lazy" src="images/controls.webp" width="1206" height="1320" alt="Mochi's 15 buttons in the Control Center gallery: lock, unlock, start climate, stop climate, defrost, Sentry on, trunk, frunk, windows, charge port, flash lights, honk, wake, dashboard and weather"></div>
+  <div class="controls-copy">
+    <h2>Your Tesla in Control Center</h2>
+    <p><strong>Coming soon.</strong> Keep the buttons you use most one swipe away. Pick from 15 for Control Center, your Lock Screen, or the Action button if your iPhone has one.</p>
+    <p><strong>One tap, once your iPhone is unlocked:</strong> lock, climate, defrost, Sentry on, flash, honk and wake.</p>
+    <p><strong>Asks you first:</strong> unlock, trunk, frunk, windows and charge port open Mochi, so it can check that it's you or ask if you're sure.</p>
+    <p><strong>Straight to the screen:</strong> your drive dashboard and weather warnings.</p>
   </div>
 </section>
 
@@ -219,6 +245,34 @@
     <div class="phone back"><img loading="lazy" src="images/drives.webp" width="640" height="1392" alt="December's drives: 123.7 miles, $16.12 of charging and $0.13 per mile, with $4.25 saved compared with a 30 MPG car, above a list of drives"></div>
     <div class="phone front"><img loading="lazy" src="images/drive.webp" width="640" height="1392" alt="One drive on a map along a coast: 48.3 miles, 1 hour 9 minutes, 12.4 kWh, 257 Wh per mile, $1.86"></div>
   </div>
+</section>
+
+<section class="weather" id="weather">
+  <h2>Weather warnings for where your car is</h2>
+  <p>Mochi sends you the National Weather Service's official warnings, such as tornadoes and flash floods.</p>
+  <div class="storm">
+    <figure class="glance">
+      <div class="frame"><div class="phone"><img loading="lazy" src="images/weather-driving.webp" width="800" height="1734" alt="Weather while driving: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 2:00 PM in orange, and the words More when you're parked"></div></div>
+      <figcaption><strong>Simple while you drive.</strong> You see what it is and when it ends. The details wait until you're parked.</figcaption>
+    </figure>
+    <figure class="advice">
+      <div class="frame"><div class="phone"><img loading="lazy" src="images/weather-warning.webp" width="800" height="1734" alt="A sample Flash Flood Warning in full, with its end time, what to do and the details"></div></div>
+      <figcaption><strong>What to do,</strong> in the Weather Service's own words.</figcaption>
+    </figure>
+    <figure class="on-widget">
+      <img loading="lazy" src="images/widget-weather.webp" width="1006" height="466" alt="Wide widget, weather page: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 6:00 PM in orange, when the car was seen and when Mochi checked">
+      <figcaption><strong>On your widget,</strong> with the time of the last check.</figcaption>
+    </figure>
+    <figure class="half">
+      <div class="frame car-row"><div class="phone"><img loading="lazy" src="images/weather-car.webp" width="800" height="1734" alt="Mochi's main screen with a Flash Flood Warning under the favorite buttons, and one more where the car is"></div></div>
+      <figcaption><strong>On your main screen,</strong> right under your buttons.</figcaption>
+    </figure>
+    <figure class="half">
+      <div class="frame switches"><img loading="lazy" src="images/weather-switches.webp" width="1146" height="872" alt="Weather alert settings, with Warnings on and Watches off"></div>
+      <figcaption><strong>Two switches.</strong> Warnings are for danger now or very soon. Watches are for danger that may come later.</figcaption>
+    </figure>
+  </div>
+  <p class="note">United States only. The Weather Service gets your car's last known place, rounded to about a mile, without your name or car. Keep your iPhone's own emergency alerts on too.</p>
 </section>
 
 <section class="service">
@@ -318,14 +372,19 @@
         <div><dt>Controls on your wrist</dt><dd>Lock, trunks, windows, cabin temperature, and Sentry, Dog and Camp Mode.</dd></div>
         <div><dt>Watch buttons you choose</dt><dd>Turn each one on or off.</dd></div>
         <div><dt>Battery on the watch face</dt><dd>With the age of the reading.</dd></div>
-        <div><dt>Car widgets</dt><dd>Small or wide, with the lines and buttons you choose.</dd></div>
+        <div><dt>Car widgets</dt><dd>Small, or wide with four pages: your car, more buttons, a map, and weather warnings.</dd></div>
+        <div><dt>Directions from the widget</dt><dd>See where you parked and get directions back.</dd></div>
         <div><dt>Maintenance widgets</dt><dd>What's due next, on your Home Screen and Lock Screen.</dd></div>
         <div><dt>Car alerts</dt><dd>Someone near your car, unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
+        <div><dt>Weather warnings</dt><dd>Official U.S. warnings and watches for where your car is, each with its own switch.</dd></div>
       </dl>
     </details>
     <details open>
       <summary>Coming soon</summary>
       <dl>
+        <div><dt>Control Center buttons</dt><dd>15 to choose from, for Control Center, your Lock Screen or the Action button.</dd></div>
+        <div><dt>Weather forecast</dt><dd>For where your car is, in the app and on the widget.</dd></div>
+        <div><dt>Rain on your route</dt><dd>When it starts and stops, on your drive dashboard.</dd></div>
         <div><dt>Trips with several stops</dt><dd>Or just the way to a Supercharger.</dd></div>
         <div><dt>Release notes</dt><dd>Read what changed in a software update.</dd></div>
         <div><dt>Cooled seats and heated steering wheel</dt><dd>On cars that have them.</dd></div>
@@ -363,6 +422,7 @@
       <tr><th scope="row">Battery health over time</th><td class="gap">Latest reading only</td><td>Yes, compared with the first reading</td></tr>
       <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes, on your iPhone</td></tr>
       <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm or break-in attempt</td><td>Yes</td></tr>
+      <tr><th scope="row">Official weather warnings for where your car is</th><td class="gap">Only for Powerwall home batteries</td><td>Yes, in the U.S.</td></tr>
       <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, favorites, buttons and sections</td></tr>
       <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
       <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices</td><td>Yes, your own log with undo</td></tr>
@@ -372,7 +432,8 @@
       <tr><th scope="row">Location, navigation and schedules</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Install software updates</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Car widgets on your iPhone</th><td>Yes</td><td>Yes, with the lines and buttons you choose</td></tr>
+      <tr><th scope="row">Car widgets on your iPhone</th><td>Yes</td><td>Yes, with four pages, a parked car map, U.S. weather warnings and the buttons you choose</td></tr>
+      <tr><th scope="row">Control Center buttons</th><td>Yes</td><td>Coming soon, 15 to choose from</td></tr>
       <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Left unlocked alert</th><td>Yes</td><td>Yes</td></tr>

@@ -131,7 +131,7 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .dashboards .phone { --w: min(270px, 23vw); }
 .dashboards figcaption { margin-top: 28px; max-width: 52ch; }
 .dashboards figure:last-child figcaption { max-width: 270px; }
-.dashboards .sideways { width: 100%; padding: 1.5%; border-radius: 7.6% / 16%; }
+.sideways { width: 100%; padding: 1.5%; border-radius: 7.6% / 16%; }
 .sideways img { border-radius: 6.4% / 13.6%; }
 .sideways::after { top: 50%; left: 2.6%; width: 1.9%; height: 27%; translate: 0 -50%; }
 .live .preview { margin: 48px auto 0; max-width: none; text-align: center; font-size: .9375rem; }
@@ -146,14 +146,25 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .widgets h2 { margin-bottom: 24px; }
 .widgets p, .widgets figcaption { color: var(--mist); }
 .widgets strong { color: var(--headlight); font-weight: 600; }
-.shelf { display: grid; grid-template-columns: 1fr 1fr auto; align-items: start; gap: 40px 28px; margin-top: 64px; }
-.shelf figure { margin: 0; }
-.shelf figure > img { width: 100%; border-radius: 13.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
-.shelf .wide { grid-column: 1 / 3; }
-.shelf .wide > img { border-radius: 6.3% / 13.5%; }
-.shelf .edit { grid-area: 1 / 3 / 3; margin-left: 20px; }
-.shelf .phone { --w: min(335px, 26.5vw); }
-.shelf figcaption { margin-top: 18px; }
+.shelf { display: grid; gap: 48px; margin-top: 64px; }
+.pair { display: flex; gap: 28px; }
+.shelf figure { flex: 1; min-width: 0; margin: 0; }
+.shelf .wide { flex-grow: 2.159; } /* A wide widget's shape, so both pictures are equally tall. */
+.shelf figure > img, .on-widget > img { width: 100%; border-radius: 14.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
+.shelf .wide > img, .on-widget > img { border-radius: 6.7% / 14.5%; }
+.shelf .frame { aspect-ratio: 1; }
+.shelf figcaption, .storm figcaption { position: relative; margin-top: 18px; } /* Above the shadow of its picture. */
+
+/* A window onto part of a phone. */
+.frame { min-height: 0; overflow: clip; border-radius: 28px; background: linear-gradient(160deg, var(--panel), #2f6673); container-type: inline-size; }
+.frame .phone { --w: 82cqw; margin-inline: auto; }
+
+.controls { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(40px, 6vw, 80px); max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
+.controls h2 { margin-bottom: 24px; font-size: clamp(2.25rem, 3.8vw, 3.25rem); }
+.controls p { color: var(--mist); }
+.controls strong { color: var(--headlight); font-weight: 600; }
+.controls .frame { padding: 7%; }
+.controls img { width: 100%; border-radius: 28px; }
 
 .wrist { text-align: center; }
 .wrist p { margin: 24px auto 64px; }
@@ -168,6 +179,27 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .drives-phones { display: flex; justify-content: center; align-items: flex-start; max-width: 1180px; margin: 64px auto 0; }
 .drives .phone { --w: clamp(150px, 46vw, 360px); }
 .drives .front { z-index: 1; margin: 72px 0 0 calc(var(--gutter) * -1); }
+
+.weather { max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
+.weather h2 { margin-bottom: 24px; }
+.weather p, .weather figcaption { color: var(--mist); }
+.weather strong { color: var(--headlight); font-weight: 600; }
+/* Two wide pictures beside a tall one, then two halves. */
+.storm { display: grid; grid-template-columns: 1fr .55fr .45fr 1.1fr; gap: 48px 28px; margin-top: 64px; }
+.storm figure { margin: 0; }
+.storm .glance, .storm .on-widget { grid-column: 1 / 4; }
+.storm .half { grid-column: span 2; }
+.storm .advice { grid-area: 1 / 4 / 3; display: flex; flex-direction: column; }
+.storm .frame { aspect-ratio: 1.6; }
+.storm .glance .phone { --w: 50cqw; margin-top: 7cqw; }
+.storm .advice .frame { flex: 1; aspect-ratio: auto; display: grid; align-items: center; }
+.storm .advice .phone { --w: 86cqw; margin-block: 0; }
+/* Each window shows the part its caption is about. */
+.car-row .phone { --w: 56cqw; margin-top: -38cqw; }
+.edit .frame, .switches { display: flex; align-items: center; justify-content: center; }
+.edit img, .switches img { width: 88cqw; border-radius: 4cqw; }
+.switches img { width: 66cqw; border-radius: 3cqw; }
+.weather .note { margin-top: 48px; }
 
 .service { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding-block: 0; background: var(--panel); }
 .crop { height: min(640px, 105vw); padding-top: 72px; overflow: clip; justify-self: center; }
@@ -234,10 +266,6 @@ tbody tr:last-child td:last-child { border-radius: 0 0 20px 20px; }
 .limits p { max-width: 62ch; }
 .key { position: absolute; right: 56px; top: calc(50% - 147px); width: 170px; rotate: 24deg; }
 @media (max-width: 1099px) {
-  .shelf { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
-  .shelf .edit { grid-area: auto / 1 / auto / 3; justify-self: center; margin-left: 0; }
-  .shelf .phone { --w: 250px; margin-inline: auto; }
-  .shelf .edit figcaption { text-align: center; }
   .watches { grid-template-columns: 1fr 1fr; gap: 28px 20px; max-width: 520px; }
   .pledges { grid-template-columns: 1fr 1fr; }
   .limits { grid-template-columns: 1fr; }
@@ -300,6 +328,22 @@ footer p { max-width: 90ch; }
   .dashboards { grid-template-columns: 1fr; justify-items: center; }
   .dashboards .phone:not(.sideways) { --w: 250px; margin-inline: auto; }
   .dashboards figcaption, .dashboards figure:last-child figcaption { margin-inline: auto; text-align: center; }
+  .pair { display: contents; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .shelf .wide, .shelf .edit, .storm .glance, .storm .on-widget, .storm .half { grid-column: 1 / -1; }
+  .shelf .wide { order: -1; }
+  .shelf .edit { order: 1; }
+  .controls { grid-template-columns: 1fr; }
+  .controls-copy { order: -1; }
+  .storm { grid-template-columns: 1fr; gap: 40px; }
+  .shelf .frame, .storm .frame { max-width: 420px; }
+  .storm .frame { aspect-ratio: 1; }
+  .car-row .phone { --w: 82cqw; margin-top: -52cqw; }
+  .switches img { width: 88cqw; border-radius: 4cqw; }
+  .storm .glance .phone { --w: 76cqw; margin-top: 9cqw; }
+  .storm .advice { grid-area: auto; }
+  .storm .advice .frame { flex: none; aspect-ratio: 1; align-items: start; }
+  .storm .advice .phone { margin-top: 9cqw; }
   .service { grid-template-columns: 1fr; gap: 0; }
   .service-copy { order: -1; padding-bottom: 0; }
   .tiles, dl, .notify, .pledges { grid-template-columns: 1fr; }
