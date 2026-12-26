@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0c85018e">
+<link rel="stylesheet" href="style.css?v=33bb3de9">
 <script src="script.js?v=974d661e" defer></script>
 <script type="application/ld+json">
 {
@@ -83,7 +83,7 @@
   </div>
   <div class="hero-devices">
     <div class="phone"><img src="images/car-charging.webp" width="640" height="1392" fetchpriority="high" alt="Mochi's Car screen: the car's status, Charging, at the top, the dashboard icon in gray while parked, 64% battery, 210 miles, charging to 80%, and round favorite buttons for lock, climate, frunk and trunk"></div>
-    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 11:57 PM, and Charging, with climate and lock buttons"></div>
+    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, Charging, 80% around 6:36 AM, with climate and lock buttons"></div>
   </div>
 </section>
 
@@ -159,13 +159,52 @@
   </div>
 </section>
 
+<section class="widgets" id="widgets">
+  <div class="widgets-copy">
+    <h2>Your Tesla on your Home Screen</h2>
+    <p>See battery, range, locks and what's open without opening an app. Lock up, start the climate, flash or honk right from the widget, once your iPhone is unlocked.</p>
+    <p>Unlock, trunk, frunk and windows open Mochi first, so it can check that it's you or ask if you're sure.</p>
+  </div>
+  <div class="shelf">
+    <figure class="wide">
+      <img loading="lazy" src="images/widget-wide.webp" width="1006" height="466" alt="Wide widget: 72% battery, 236 miles, parked, locked, trunks and windows closed, with buttons for unlock, climate, trunk and flash">
+      <figcaption><strong>Wide</strong> has room for three lines and four buttons.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/widget-driving.webp" width="466" height="466" alt="Small widget: 64% battery, about 210 miles, driving, locked, with a lock button">
+      <figcaption><strong>Small</strong> has two lines and one button.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="images/widget-open.webp" width="466" height="466" alt="Small widget with warnings in red: 27% battery, about 88 miles, parked and unlocked">
+      <figcaption><strong>Red</strong> means something needs a look.</figcaption>
+    </figure>
+    <figure class="edit">
+      <div class="phone"><img loading="lazy" src="images/widget-edit.webp" width="640" height="1392" alt="The Edit Widget screen, with a choice for each line and each button"></div>
+      <figcaption><strong>You choose</strong> every line and button.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="wrist">
   <h2>Your Tesla on Apple Watch</h2>
-  <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Lock up, set the cabin temperature, turn on Dog Mode or check the charge from your wrist. Your battery level can sit on the watch face too.</p>
+  <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Your battery level can sit on the watch face too.</p>
   <div class="watches">
-    <div class="watch"><img loading="lazy" src="images/watch-modes.webp" width="416" height="496" alt="Watch buttons for Dog Mode, Camp Mode and defrost, with Dog Mode on"></div>
-    <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Watch battery gauge at 64%, with the status Charging, and climate and lock buttons"></div>
-    <div class="watch"><img loading="lazy" src="images/watch-climate.webp" width="416" height="496" alt="Cabin temperature on the Watch, set to 72 degrees, with 78 degrees inside now"></div>
+    <figure>
+      <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Battery ring on the Watch at 64%, with 210 miles, Charging, 80% around 6:36 AM, and climate and lock buttons"></div>
+      <figcaption>Battery, climate and lock</figcaption>
+    </figure>
+    <figure>
+      <div class="watch"><img loading="lazy" src="images/watch-controls.webp" width="416" height="496" alt="Six round Watch buttons: frunk, trunk, honk, flash lights, windows and charge port"></div>
+      <figcaption>Trunks, windows and horn</figcaption>
+    </figure>
+    <figure>
+      <div class="watch"><img loading="lazy" src="images/watch-modes.webp" width="416" height="496" alt="Five round Watch buttons: charging, Sentry Mode, Dog Mode, Camp Mode and defrost"></div>
+      <figcaption>Sentry, Dog and Camp Mode</figcaption>
+    </figure>
+    <figure>
+      <div class="watch"><img loading="lazy" src="images/watch-climate.webp" width="416" height="496" alt="Cabin temperature ring on the Watch, set to 72 degrees, with 78 degrees inside now"></div>
+      <figcaption>Cabin temperature</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -224,7 +263,7 @@
         <div><dt>Frunk and trunk</dt><dd>Open both, and close the trunk. The frunk closes by hand.</dd></div>
         <div><dt>Windows</dt><dd>Vent them on a hot day, or close them.</dd></div>
         <div><dt>Charge port and charging</dt><dd>Open the port, start or stop, and set the limit.</dd></div>
-        <div><dt>Sentry Mode</dt><dd>Turn it on or off from your iPhone.</dd></div>
+        <div><dt>Sentry Mode</dt><dd>Turn it on or off from your iPhone or Apple Watch.</dd></div>
         <div><dt>Lights and horn</dt><dd>Find your car in a full parking lot.</dd></div>
         <div><dt>Valet Mode</dt><dd>Pick a four-digit PIN each time.</dd></div>
         <div><dt>Your own main screen</dt><dd>Favorite buttons on top, and sections you can show, hide and drag.</dd></div>
@@ -274,11 +313,12 @@
     <details>
       <summary>Watch, widgets and alerts</summary>
       <dl>
-        <div><dt>Apple Watch app</dt><dd>Status, battery, range, controls and your last drive.</dd></div>
-        <div><dt>Comfort from your wrist</dt><dd>Cabin temperature, Dog Mode, Camp Mode and defrost.</dd></div>
+        <div><dt>Apple Watch app</dt><dd>Battery, range, status and your last drive.</dd></div>
+        <div><dt>Controls on your wrist</dt><dd>Lock, trunks, windows, cabin temperature, and Sentry, Dog and Camp Mode.</dd></div>
         <div><dt>Watch buttons you choose</dt><dd>Turn each one on or off.</dd></div>
         <div><dt>Battery on the watch face</dt><dd>With the age of the reading.</dd></div>
-        <div><dt>iPhone widgets</dt><dd>Maintenance due next, on your Home Screen and Lock Screen.</dd></div>
+        <div><dt>Car widgets</dt><dd>Small or wide, with the lines and buttons you choose.</dd></div>
+        <div><dt>Maintenance widgets</dt><dd>What's due next, on your Home Screen and Lock Screen.</dd></div>
         <div><dt>Car alerts</dt><dd>Someone near your car, unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
       </dl>
     </details>
@@ -316,6 +356,7 @@
       <tr><th scope="row">Drive log with maps</th><td class="gap">No, only a yearly Supercharger recap</td><td>Yes, with time, distance and estimated cost</td></tr>
       <tr><th scope="row">Find a drive by place or date</th><td class="gap">No</td><td>Yes</td></tr>
       <tr><th scope="row">Last drive on your Apple Watch</th><td class="gap">No</td><td>Yes</td></tr>
+      <tr><th scope="row">Sentry, Dog and Camp Mode on your Apple Watch</th><td class="gap">No</td><td>Yes</td></tr>
       <tr><th scope="row">Delete a trip</th><td class="gap">No</td><td>Yes</td></tr>
       <tr><th scope="row">Routes that delete themselves</th><td class="gap">No</td><td>Yes, after the time you choose</td></tr>
       <tr><th scope="row">Battery health over time</th><td class="gap">Latest reading only</td><td>Yes, compared with the first reading</td></tr>
@@ -330,6 +371,7 @@
       <tr><th scope="row">Location, navigation and schedules</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Install software updates</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Car widgets on your iPhone</th><td>Yes</td><td>Yes, with the lines and buttons you choose</td></tr>
       <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Left unlocked alert</th><td>Yes</td><td>Yes</td></tr>
