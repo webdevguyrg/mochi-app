@@ -1,15 +1,6 @@
 /* The beta setup guide. Everything else comes from ../style.css. */
-.guide { max-width: calc(860px + 2 * var(--gutter)); margin-inline: auto; padding: 128px var(--gutter) 96px; }
-.guide h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-.guide > section { padding: 72px 0 0; }
-.guide h2 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); }
-.guide h2 + p { margin-top: 16px; }
 .nav nav a[href] { display: block; }
-.guide p, .guide li { color: var(--mist); }
-.guide strong { color: var(--headlight); font-weight: 600; }
-.guide a { color: var(--headlight); text-underline-offset: 4px; }
 .needs { display: grid; gap: 10px; margin-top: 24px; padding: 28px 28px 28px 48px; border-radius: 28px; background: var(--panel); }
-.trust { margin-top: 20px; padding: 20px 28px; border: 1.5px solid #6b8299; border-radius: 28px; }
 .guide-steps { margin-top: 32px; padding: 0; list-style: none; counter-reset: step; }
 .guide-steps > li { counter-increment: step; position: relative; padding: 0 0 36px 64px; }
 .guide-steps > li::before {

@@ -272,6 +272,21 @@ tbody tr:last-child td:last-child { border-radius: 0 0 20px 20px; }
   .key { top: calc(50% - 104px); width: 120px; }
 }
 
+/* Pages that are mostly text: the setup guide and the privacy policy */
+.guide { max-width: calc(860px + 2 * var(--gutter)); margin-inline: auto; padding: 128px var(--gutter) 96px; }
+.guide h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.guide > section { padding: 72px 0 0; }
+.guide h2 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); }
+.guide h2 + p { margin-top: 16px; }
+.guide p, .guide li { color: var(--mist); }
+.guide strong { color: var(--headlight); font-weight: 600; }
+.guide a { color: var(--headlight); text-underline-offset: 4px; }
+.trust { margin-top: 20px; padding: 20px 28px; border: 1.5px solid #6b8299; border-radius: 28px; }
+.guide .opening { margin-top: 24px; }
+.points { display: grid; gap: 10px; margin: 16px 0; padding-left: 1.3em; }
+.points:last-child { margin-bottom: 0; }
+.points li { max-width: 62ch; padding-left: 6px; }
+
 /* The city */
 .end {
   --city-height: max(84dvh, 530px);
@@ -291,6 +306,7 @@ tbody tr:last-child td:last-child { border-radius: 0 0 20px 20px; }
 }
 .notify .trap { display: none; }
 .notify p { margin: 0; color: var(--mist); font-size: .9375rem; }
+.notify a { color: var(--headlight); }
 .notify .status { color: var(--headlight); font-size: 1.0625rem; font-weight: 600; }
 .notify .status:empty { display: none; }
 .notify button:disabled { opacity: .6; cursor: progress; }

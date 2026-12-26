@@ -9,6 +9,7 @@ Plain HTML, CSS and a little JavaScript. There's nothing to build or install.
 | File | What it holds |
 |---|---|
 | `index.html` | All of the text, plus the titles and structured data for search engines |
+| `privacy/` | The privacy policy. Change its "Last updated" date when the text changes |
 | `style.css` | The design, including the parallax, which is CSS only |
 | `script.js` | The phone that follows the text, and sending the launch form |
 | `stamp.sh` | Run it before committing a change to a stylesheet or the script. It gives them a new address, so browsers never mix a new page with an old copy |
