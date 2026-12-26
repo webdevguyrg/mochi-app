@@ -161,7 +161,7 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .service-copy { padding-block: 72px; }
 .service h2 { margin-bottom: 24px; font-size: clamp(2.25rem, 3.8vw, 3.25rem); }
 
-.alerts, .all, .compare, .questions { max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
+.alerts, .all, .compare, .security, .questions { max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
 .lead { margin-top: 16px; color: var(--mist); font-size: 1.25rem; }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
 .tile { position: relative; overflow: clip; padding: 32px; border-radius: 28px; background: var(--panel); }
@@ -201,6 +201,15 @@ tbody tr:last-child td:last-child { border-radius: 0 0 20px 20px; }
 .questions { padding-top: 0; }
 .questions h2 { margin-bottom: 40px; }
 .questions details p { padding-bottom: 26px; }
+
+/* Security */
+.security { padding-top: 0; }
+.security dl { gap: 32px 48px; margin-top: 48px; padding: 0; }
+.security dt { font: 500 1.375rem/1.3 var(--display); }
+.security dd { margin-top: 6px; max-width: 48ch; }
+.limits { margin-top: 48px; padding: 32px; border-radius: 28px; background: var(--panel); }
+.limits h3 { margin-bottom: 12px; }
+.limits p { max-width: 68ch; }
 
 /* The city */
 .end {
