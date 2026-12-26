@@ -112,7 +112,7 @@
     <article>
       <h3>See what's open at a glance</h3>
       <p>The top line says if your car is parked, driving, charging or asleep. Below it, every button shows its state in words and color. Red means something needs a look.</p>
-      <p>Opening the frunk or trunk asks you first, then checks Face ID.</p>
+      <p>Opening the frunk or trunk asks you first, then checks Face ID or your passcode.</p>
     </article>
     <figure class="phone"><img loading="lazy" src="images/car-open.webp" width="640" height="1392" alt="The Car screen with the status Parked at the top, Unlocked and Trunk open in red, Frunk closed in green, and climate off in gray"></figure>
 
@@ -220,7 +220,7 @@
       <dl>
         <div><dt>Car status</dt><dd>Parked, driving, charging, asleep or offline, with the age of the reading.</dd></div>
         <div><dt>Wake button</dt><dd>Wake a sleeping car when you want a fresh reading.</dd></div>
-        <div><dt>Lock and unlock</dt><dd>Unlocking on iPhone needs Face ID.</dd></div>
+        <div><dt>Lock and unlock</dt><dd>Unlocking on iPhone needs Face ID, Touch ID or your passcode.</dd></div>
         <div><dt>Frunk and trunk</dt><dd>Open both, and close the trunk. The frunk closes by hand.</dd></div>
         <div><dt>Windows</dt><dd>Vent them on a hot day, or close them.</dd></div>
         <div><dt>Charge port and charging</dt><dd>Open the port, start or stop, and set the limit.</dd></div>
@@ -341,19 +341,32 @@
 
 <section class="security" id="security">
   <h2>How Mochi protects your car</h2>
-  <p class="lead">An app that can unlock your car should tell you how it's protected, and where the limits are.</p>
+  <p class="lead">You sign in with Tesla, you choose if trips are recorded, and you can cut Mochi off at any time.</p>
   <dl>
     <div><dt>Your password stays with Tesla</dt><dd>You sign in on Tesla's own page. Mochi never sees your password.</dd></div>
+    <div><dt>Tesla's official service</dt><dd>Mochi connects the way Tesla provides for outside apps, with permissions you approve and can take back.</dd></div>
     <div><dt>Opening the car needs you</dt><dd>On iPhone, unlocking, opening a trunk, venting the windows and Valet Mode need Face ID, Touch ID or your passcode. Apple Watch must be unlocked and on your wrist, or it asks for its passcode.</dd></div>
     <div><dt>Encrypted on the way</dt><dd>Your iPhone, your Watch and your car all use encrypted connections to Mochi's server.</dd></div>
-    <div><dt>Only your own cars</dt><dd>The server checks every request, so people using Mochi reach only the cars on their own Tesla account.</dd></div>
-    <div><dt>You decide about trips</dt><dd>Mochi records drives only if you turn it on. Delete one trip, let routes delete themselves, or delete everything.</dd></div>
+    <div><dt>Kept apart from other people</dt><dd>The server checks every request, so people using Mochi can't see or control each other's cars.</dd></div>
+    <div><dt>You decide about trips</dt><dd>Mochi records drives only if you turn it on. Delete one trip, let routes delete themselves, or delete all your data. Earlier backups may still have a copy.</dd></div>
+    <div><dt>If you lose your iPhone</dt><dd>Sign in on another iPhone and sign out your other devices. The lost one can't reach your car through Mochi until someone signs in with Tesla again.</dd></div>
     <div><dt>No ads or tracking</dt><dd>The app has no advertising or analytics tools, and this website sets no cookies.</dd></div>
   </dl>
   <div class="limits">
-    <h3>What we can't promise</h3>
-    <p>To control your car, Mochi's server has to keep your Tesla sign-in and its own key to the car. Whoever runs the server could technically use them, and no online service can rule out a break-in.</p>
-    <p>You can cut Mochi off without us. Delete its key on the car's screen under Controls &gt; Locks, and remove its access in your Tesla account.</p>
+    <article class="tile">
+      <h3>What we can't promise</h3>
+      <p>To control your car, Mochi's server has to keep your Tesla sign-in and its own key to the car. Whoever runs the server could technically use them.</p>
+      <p>And no online service can rule out a break-in.</p>
+    </article>
+    <article class="tile cutoff">
+      <h3>You can always cut Mochi off</h3>
+      <p>Two steps, and you don't need us for either.</p>
+      <ol>
+        <li><strong>Delete Mochi's key</strong> on the car's screen, under Controls &gt; Locks.</li>
+        <li><strong>Remove Mochi's access</strong> in your Tesla account.</li>
+      </ol>
+      <img class="key" src="images/key.svg" alt="" width="744" height="1290" loading="lazy">
+    </article>
   </div>
 </section>
 
