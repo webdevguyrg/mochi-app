@@ -3,21 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Mochi, an iPhone and Apple Watch app for Tesla owners</title>
-<meta name="description" content="Every drive on a map, battery health over time and your own maintenance log, plus your car's controls on iPhone and Apple Watch. Coming soon to the App Store.">
-<meta name="theme-color" content="#14263a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com">
+<title>Mochi: iPhone and Apple Watch App for Tesla Owners</title>
+<meta name="description" content="See every Tesla drive on a map, track battery health and charging costs, and control your car from iPhone and Apple Watch. Coming soon to the App Store.">
+<link rel="canonical" href="https://mochidriver.com/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#0c1826">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mochi: see what the Tesla app leaves out">
-<meta property="og:description" content="Drives, charging, battery health and maintenance on your iPhone and Apple Watch. Coming soon to the App Store.">
+<meta property="og:site_name" content="Mochi">
+<meta property="og:title" content="Your Tesla deserves a better app.">
+<meta property="og:description" content="Mochi puts your drives, charging costs, battery health and car controls on iPhone and Apple Watch. Coming soon to the App Store.">
 <meta property="og:url" content="https://mochidriver.com/">
 <meta property="og:image" content="https://mochidriver.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mochi on an iPhone and Apple Watch, in front of hills at night">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mochidriver.com/#website",
+      "name": "Mochi",
+      "alternateName": ["Mochi Driver", "mochidriver.com"],
+      "url": "https://mochidriver.com/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Mochi",
+      "url": "https://mochidriver.com/",
+      "description": "An independent iPhone and Apple Watch app for Tesla owners, with drive maps, battery health, charging costs, maintenance and car controls.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 18 or later, watchOS 11 or later",
+      "image": "https://mochidriver.com/images/share.png",
+      "screenshot": ["https://mochidriver.com/images/car-charging.webp", "https://mochidriver.com/images/drive.webp", "https://mochidriver.com/images/watch-status.webp"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,21 +75,21 @@
     <div class="car lit"><img src="images/car.svg" alt="" width="744" height="570"></div>
   </div>
   <div class="hero-copy">
-    <h1>See what the Tesla app leaves out.</h1>
-    <p>Every drive on a map, battery health over time and your own maintenance log, plus your car's controls on iPhone and Apple Watch.</p>
-    <!-- When the app is live, change this span to: <a class="store" href="APP STORE LINK">Get Mochi on the App Store</a> -->
-    <span class="store">Coming soon to the App Store</span>
+    <h1>Your Tesla deserves a better app.</h1>
+    <p>Mochi brings what the Tesla app leaves out to iPhone and Apple Watch: drive maps, battery history and a maintenance log.</p>
+    <!-- When the app is live, change this link to: <a class="store" href="APP STORE LINK">Get Mochi on the App Store</a> -->
+    <a class="store" href="#notify">Get notified at launch</a>
   </div>
   <div class="hero-devices">
     <div class="phone"><img src="images/car-charging.webp" width="640" height="1392" fetchpriority="high" alt="Mochi's Car screen: the dashboard icon in gray while parked, 64% battery, 210 miles, charging to 80%, with buttons for lock, climate, frunk, trunk, windows, charge port, lights and horn"></div>
-    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 7:57 PM, with climate and lock buttons"></div>
+    <div class="watch"><img src="images/watch-status.webp" width="416" height="496" alt="Mochi on Apple Watch: 64% battery, 210 miles, 80% around 9:57 PM, with climate and lock buttons"></div>
   </div>
 </section>
 
 <section class="live" id="dashboard">
   <div class="live-copy">
     <img class="mark" src="images/mark.svg" alt="" width="764" height="560">
-    <h2>Your drive, live</h2>
+    <h2>A live dashboard for every drive</h2>
     <p>The Mochi icon at the top of the app glows green when you shift out of Park. One tap opens your dashboard any time, upright or sideways, with your speed in digits you can read at a glance.</p>
   </div>
   <div class="dashboards">
@@ -75,7 +106,7 @@
 </section>
 
 <section class="parked" id="features">
-  <h2>While it's parked</h2>
+  <h2>Your Tesla, from your iPhone</h2>
   <div class="steps">
     <article>
       <h3>See what's open at a glance</h3>
@@ -90,6 +121,19 @@
       <p>Set your charge limit and start or stop charging from the same screen.</p>
     </article>
     <figure class="phone"><img loading="lazy" src="images/tires.webp" width="640" height="1392" alt="Tire pressures: three tires at 42 to 43 psi in green, front right at 36 psi in red, above the charge limit slider"></figure>
+
+    <article>
+      <h3>Get in when it's just right</h3>
+      <p>Set the exact cabin temperature, heat each seat and defrost the windshield before you leave.</p>
+      <p>Dog Mode and Camp Mode are one tap away. Nothing in Mochi can end Dog Mode until you confirm.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/comfort.webp" width="640" height="1392" alt="Dog Mode on, with buttons for Camp Mode, defrost and Valet Mode, above a cabin temperature of 72 degrees and heat levels for five seats"></figure>
+
+    <article>
+      <h3>Put your buttons first</h3>
+      <p>Show, hide and drag the buttons and sections on your main screen. Buttons for something your car doesn't have stay hidden.</p>
+    </article>
+    <figure class="phone"><img loading="lazy" src="images/arrange.webp" width="640" height="1392" alt="Main screen settings: a list of buttons, each with a switch and a handle to drag it"></figure>
 
     <article>
       <h3>Know what charging costs</h3>
@@ -107,12 +151,12 @@
 </section>
 
 <section class="wrist">
-  <h2>Leave your phone inside</h2>
-  <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Lock up, warm the cabin, open the trunk or check the charge from your wrist. Your battery level can sit on the watch face too.</p>
+  <h2>Your Tesla on Apple Watch</h2>
+  <p>The Watch app works without your iPhone nearby, as long as the Watch has Wi&#8209;Fi or cellular. Lock up, set the cabin temperature, turn on Dog Mode or check the charge from your wrist. Your battery level can sit on the watch face too.</p>
   <div class="watches">
-    <div class="watch"><img loading="lazy" src="images/watch-controls.webp" width="416" height="496" alt="Watch buttons for flash, windows, port and charging"></div>
+    <div class="watch"><img loading="lazy" src="images/watch-modes.webp" width="416" height="496" alt="Watch buttons for Dog Mode, Camp Mode and defrost, with Dog Mode on"></div>
     <div class="watch"><img loading="lazy" src="images/watch-status.webp" width="416" height="496" alt="Watch battery gauge at 64% with climate and lock buttons"></div>
-    <div class="watch"><img loading="lazy" src="images/watch-last-drive.webp" width="416" height="496" alt="Last drive on the Watch: Downtown to Home, 11.8 miles, 2.9 kWh"></div>
+    <div class="watch"><img loading="lazy" src="images/watch-climate.webp" width="416" height="496" alt="Cabin temperature on the Watch, set to 72 degrees, with 78 degrees inside now"></div>
   </div>
 </section>
 
@@ -132,7 +176,7 @@
 <section class="service">
   <div class="crop"><div class="phone"><img loading="lazy" src="images/service.webp" width="640" height="1392" alt="Maintenance screen: wiper blades overdue by 30 days, tire rotation due in 290 miles, four other items in green"></div></div>
   <div class="service-copy">
-    <h2>Service that counts down for you</h2>
+    <h2>Tesla maintenance that counts down for you</h2>
     <p>Tires, wipers, filters, washer and brake fluid, on Tesla's recommended intervals for the Model Y.</p>
     <p>Mark something done and the countdown restarts. Add a comment and the shop's phone number, ready to call next time.</p>
     <p>Made a mistake? Undo it. The history stays complete.</p>
@@ -166,13 +210,26 @@
       <summary>Controls</summary>
       <dl>
         <div><dt>Lock and unlock</dt><dd>Unlocking on iPhone needs Face ID.</dd></div>
-        <div><dt>Climate</dt><dd>Start it before you leave, and see the temperature inside and out.</dd></div>
         <div><dt>Frunk and trunk</dt><dd>Open both, and close the trunk. The frunk closes by hand.</dd></div>
         <div><dt>Windows</dt><dd>Vent them on a hot day, or close them.</dd></div>
         <div><dt>Charge port and charging</dt><dd>Open the port, start or stop, and set the limit.</dd></div>
         <div><dt>Sentry Mode</dt><dd>Turn it on or off from your iPhone.</dd></div>
         <div><dt>Lights and horn</dt><dd>Find your car in a full parking lot.</dd></div>
+        <div><dt>Valet Mode</dt><dd>Pick a four-digit PIN each time.</dd></div>
+        <div><dt>Your own main screen</dt><dd>Show, hide and drag buttons and sections.</dd></div>
+        <div><dt>Car name</dt><dd>Rename your car from the app.</dd></div>
         <div><dt>Cameras button</dt><dd>Opens the Tesla app.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>Climate and comfort</summary>
+      <dl>
+        <div><dt>Cabin temperature</dt><dd>Start the climate before you leave, and set the exact temperature.</dd></div>
+        <div><dt>Heated seats</dt><dd>Off, low, medium or high for each seat.</dd></div>
+        <div><dt>Dog Mode</dt><dd>Nothing in Mochi can end it until you confirm.</dd></div>
+        <div><dt>Camp Mode and Keep Climate On</dt><dd>Stay comfortable in a parked car.</dd></div>
+        <div><dt>Defrost</dt><dd>Clear the windshield before you get in.</dd></div>
+        <div><dt>Bioweapon Defense and Cabin Overheat Protection</dt><dd>Hidden at first. Turn their buttons on in Settings.</dd></div>
       </dl>
     </details>
     <details>
@@ -203,21 +260,22 @@
       <summary>Watch, widgets and alerts</summary>
       <dl>
         <div><dt>Apple Watch app</dt><dd>Battery, range, controls and your last drive.</dd></div>
-        <div><dt>iPhone widgets</dt><dd>Maintenance due next, on your Home Screen and Lock Screen.</dd></div>
+        <div><dt>Comfort from your wrist</dt><dd>Cabin temperature, Dog Mode, Camp Mode and defrost.</dd></div>
+        <div><dt>Watch buttons you choose</dt><dd>Turn each one on or off.</dd></div>
         <div><dt>Battery on the watch face</dt><dd>With the age of the reading.</dd></div>
-        <div><dt>Someone near your car</dt><dd>With honk and flash buttons.</dd></div>
-        <div><dt>Car alerts</dt><dd>Unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
+        <div><dt>iPhone widgets</dt><dd>Maintenance due next, on your Home Screen and Lock Screen.</dd></div>
+        <div><dt>Car alerts</dt><dd>Someone near your car, unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
       </dl>
     </details>
     <details open>
       <summary>Coming soon</summary>
       <dl>
-        <div><dt>Seat cooling and heated steering wheel</dt><dd>On cars that have them.</dd></div>
-        <div><dt>Max defrost and Bioweapon Defense Mode</dt><dd>Clear the windshield or clean the cabin air before you get in.</dd></div>
-        <div><dt>Cabin overheat protection</dt><dd>Keep a parked car from getting too hot inside.</dd></div>
+        <div><dt>Charging and preheating schedules</dt><dd>Charge at the cheapest hours and leave in a warm car.</dd></div>
+        <div><dt>Send an address to your car</dt><dd>Then trips with several stops, or just a Supercharger.</dd></div>
+        <div><dt>Software updates</dt><dd>See, schedule or cancel them, and read what changed.</dd></div>
+        <div><dt>Cooled seats and heated steering wheel</dt><dd>On cars that have them.</dd></div>
         <div><dt>Charging speed</dt><dd>How fast the car is charging right now.</dd></div>
         <div><dt>Nearby chargers</dt><dd>Find one close to your car.</dd></div>
-        <div><dt>Trips with several stops</dt><dd>Send the whole route to your car, or just a Supercharger.</dd></div>
         <div><dt>Music controls</dt><dd>Control what's playing in your car.</dd></div>
         <div><dt>Guest Mode and PIN to Drive</dt><dd>For when someone else has your car.</dd></div>
         <div><dt>Speed limit and parental controls</dt><dd>Set limits for a new driver.</dd></div>
@@ -233,7 +291,7 @@
 </section>
 
 <section class="compare" id="compare">
-  <h2>How it compares</h2>
+  <h2>Mochi and the Tesla app, side by side</h2>
   <p class="lead">Mochi works alongside the Tesla app and adds what it leaves out.</p>
   <div class="table" tabindex="0" role="region" aria-label="Comparison of the Tesla app and Mochi">
   <table>
@@ -247,8 +305,11 @@
       <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes</td></tr>
       <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
       <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices</td><td>Yes, your own log with undo</td></tr>
+      <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, every button and section</td></tr>
       <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm or break-in attempt</td><td>Yes</td></tr>
-      <tr><th scope="row">Lock, climate and trunks</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Lock, trunks and windows</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Cabin temperature and heated seats</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Dog, Camp and Valet Mode</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
@@ -262,15 +323,18 @@
 </section>
 
 <section class="questions" id="questions">
-  <h2>Questions</h2>
-  <details><summary>When can I get it?</summary><p>There's no date yet. Mochi is being tested now, and the App Store link will appear on this page.</p></details>
+  <h2>Questions about Mochi</h2>
+  <details><summary>When can I get it?</summary><p>There's no date yet. Mochi is being tested now. <a href="#notify">Leave your email</a> to hear when it's on the App Store.</p></details>
+  <details><summary>Does it replace the Tesla app?</summary><p>No. Mochi works alongside it. Live cameras, for example, only work in the Tesla app, so Mochi has a button that opens it.</p></details>
+  <details><summary>Can it track my Tesla's battery health?</summary><p>Yes. Mochi records how much energy a full battery holds and charts it against the first reading. It's an estimate from what the car reports.</p></details>
+  <details><summary>Does the Apple Watch app work without my iPhone?</summary><p>Yes, as long as the Watch has Wi&#8209;Fi or cellular.</p></details>
   <details><summary>Is Mochi made by Tesla?</summary><p>No. Mochi is an independent app. It connects through Tesla's official service for outside apps.</p></details>
   <details><summary>Does Mochi see my Tesla password?</summary><p>No. You sign in on Tesla's own page. Then you add a key to your car so it accepts Mochi's controls.</p></details>
   <details><summary>Will it drain my battery?</summary><p>Checking on your car never wakes it. If it's asleep, you see the last reading and how old it is. Pressing a control does wake it.</p></details>
   <details><summary>What does it need?</summary><p>An iPhone with iOS 18 or later. The Watch app needs watchOS 11 or later. Maintenance intervals are for the Model Y.</p></details>
 </section>
 
-<section class="end">
+<section class="end" id="notify">
   <div class="city" aria-hidden="true">
     <div class="stars"></div>
     <div class="skyline towers"></div>
@@ -280,7 +344,20 @@
     <div class="arrival lit"><img src="images/car.svg" alt="" width="744" height="570" loading="lazy"></div>
   </div>
   <h2>Mochi is on its way.</h2>
-  <span class="store">Coming soon to the App Store</span>
+  <p>Leave your email to hear when it's on the App Store.</p>
+  <form class="notify" action="https://api.web3forms.com/submit" method="post">
+    <!-- This key is meant to be public. It only says which inbox the form belongs to. -->
+    <input type="hidden" name="access_key" value="a6de737e-670a-4a54-87ea-b380b7fe5c50">
+    <input type="hidden" name="subject" value="Mochi: get notified at launch">
+    <input type="hidden" name="from_name" value="mochidriver.com">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label class="full">Message (optional) <textarea name="message" rows="3" maxlength="2000"></textarea></label>
+    <button class="store full">Get notified at launch</button>
+    <p class="full status" role="status"></p>
+    <p class="full">Your message goes through Web3Forms, which keeps a copy. We only use it to contact you about Mochi.</p>
+  </form>
 </section>
 
 </main>

@@ -1,0 +1,41 @@
+# Mochi website
+
+The public page for Mochi, an iPhone and Apple Watch app for Tesla owners: https://mochidriver.com
+
+## How it's built
+
+Plain HTML, CSS and a little JavaScript. There's nothing to build or install.
+
+| File | What it holds |
+|---|---|
+| `index.html` | All of the text, plus the titles and structured data for search engines |
+| `style.css` | The design, including the parallax, which is CSS only |
+| `script.js` | The phone that follows the text, and sending the launch form |
+| `images/`, `fonts/` | Screenshots, drawings and the Jost font with its license |
+| `robots.txt`, `sitemap.xml` | For search engines. Change the date in the sitemap when the page changes |
+
+To see it on your own computer, run this in the folder and open http://localhost:8000:
+
+```bash
+python3 -m http.server
+```
+
+## Hosting
+
+GitHub Pages serves the `main` branch, so every push goes live within a few minutes. Turn this on or off under Settings > Pages.
+
+The domain is registered at GoDaddy. Its DNS has four A records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153) and a CNAME from `www` to `webdevguyrg.github.io`. The `CNAME` file here tells GitHub which domain to use, so keep it.
+
+## The launch form
+
+"Get notified at launch" is sent by [Web3Forms](https://web3forms.com), on its free plan. Messages, the address they go to and the form's settings are at https://app.web3forms.com, under "Mochi launch list".
+
+The access key in `index.html` is meant to be public. If the page ever uses another form service, change the form's `action` and both `web3forms.com` addresses in the Content-Security-Policy line.
+
+## When the app is on the App Store
+
+Follow the comment above the first button in `index.html`, and update the "Coming soon" wording, the price in the comparison table and the note below it.
+
+## Screenshots
+
+They come from the app running on made-up data. Never use pictures that show a real car, place or person.
