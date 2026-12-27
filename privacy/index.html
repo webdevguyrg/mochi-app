@@ -46,8 +46,9 @@
       <li>Charging, battery and tire pressure. Power, temperatures and arrival estimates are only shown live during a drive and not saved.</li>
       <li>When locks, doors, windows and Sentry Mode change.</li>
       <li>Whether someone is in the driver's seat, and whether the car is at home or work.</li>
+      <li>While your car navigates: its planned route to your destination. It's used only for weather warnings on the way and is never saved.</li>
     </ul>
-    <p>This can show where you live and work and when you're away. You can leave trip history off and still see your car and control it.</p>
+    <p>This can show where you live and work, where you're going and when you're away. You can leave trip history off and still see your car and control it.</p>
     <p><strong>In the server's technical log:</strong> which kinds of controls were used and what went wrong, without your name or your car's location. If a request fails, the log can include your internet address. Old entries are replaced as new ones come in.</p>
   </section>
 
@@ -65,6 +66,7 @@
     <h2>How long it's kept</h2>
     <ul class="points">
       <li><strong>Trip history:</strong> until you delete it. You can delete single drives, or have older trip maps deleted after a time you choose. Trip totals and battery history then stay, and so do the places where drives and charging started and ended.</li>
+      <li><strong>Your car's planned route:</strong> only in the server's working memory, until your car replaces or clears it or the server restarts. It isn't part of trip history or backups.</li>
       <li><strong>Everything else:</strong> until you delete your data or are removed.</li>
       <li><strong>Unused invites:</strong> they stop working after 14 days. The name on one is deleted when the next invite is made.</li>
       <li><strong>Backups:</strong> copies are made by hand, for example before a change to the server. Copies kept off the server are encrypted. A copy can still have data you've deleted. Copies are due for deletion after 30 days, but that is done by hand or when the next backup is made, so it can take longer.</li>
@@ -84,10 +86,10 @@
     <ul class="points">
       <li><strong>Tesla</strong> handles your sign-in, your car's readings and the controls you use. Places you send to your car also go through Tesla.</li>
       <li><strong>Google Cloud</strong> rents out the server, which is in the United States. All of the server's data is on Google's disks.</li>
-      <li><strong>Apple</strong> delivers alerts, which can include your car's name. Apple also provides the maps, turns places into addresses and answers your place searches, so it receives those places and searches.</li>
+      <li><strong>Apple</strong> delivers alerts, which can include your car's name. Apple also provides the maps, turns places into addresses and answers your place searches, so it receives those places and searches. While Mochi shows the weather, in the app or on the widget, your iPhone sends Apple your car's last known place, rounded to about a mile, for the forecast, the town's name and the time zone there.</li>
       <li><strong>Apple's TestFlight</strong> installs the test version. It shares crash reports, basic details about your device and the feedback you send with Mochi's developer.</li>
       <li><strong>The U.S. Energy Information Administration</strong> provides average gas prices. Mochi's server asks for a region, never for you or your car.</li>
-      <li><strong>The U.S. National Weather Service</strong> provides weather warnings. While you look at the weather, show it on the widget or have weather alerts on, Mochi's server sends it your car's last known place, rounded to about a mile, without your name or your car's. Near water, it also asks about places around it. Warnings are on once you allow alerts, and you can turn them off.</li>
+      <li><strong>The U.S. National Weather Service</strong> provides weather warnings. While you look at the weather, show it on the widget or have weather alerts on, Mochi's server sends it your car's last known place. If trip history is on and your car is navigating, it also sends places along the next 3 hours of your route. All of them are rounded to about a mile and sent without your name or your car's. Near water, it also asks about places around them. Warnings are on once you allow alerts, and you can turn them off.</li>
     </ul>
     <p>Tesla, Google and Apple handle data under their own privacy policies.</p>
     <p><strong>On the website mochidriver.com:</strong> the "Get notified at launch" form sends your name, email address and message to Web3Forms, which emails them to Mochi's developer. The website is hosted by GitHub, which can see visitors' internet addresses.</p>
