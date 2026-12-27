@@ -420,11 +420,10 @@ footer p { max-width: 90ch; }
     .hero-devices { --drift: -7vh; }
     @keyframes drift { to { transform: translateY(var(--drift)); } }
 
-    .watches figure, .drives .phone, .crop .phone, .tile-car { animation: rise linear both; animation-timeline: view(); }
-    .watches figure { --rise: 60px; }
-    .watches figure:first-child { --rise: 0px; }
-    .drives .back { --rise: 110px; }
-    .drives .front { --rise: -50px; }
+    .watches, .drives .phone, .crop .phone, .tile-car { animation: rise linear both; animation-timeline: view(); }
+    .watches { --rise: 60px; } /* All four together, or one seems to lag behind. */
+    .drives .back { --rise: min(110px, 8vw); }
+    .drives .front { --rise: max(-50px, -4vw); }
     .crop .phone { --rise: 70px; }
     .tile-car { --rise: 60px; }
     @keyframes rise { from { transform: translateY(var(--rise)); } to { transform: translateY(calc(var(--rise) * -1)); } }
