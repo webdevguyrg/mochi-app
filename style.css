@@ -183,7 +183,7 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 
 .wrist { text-align: center; }
 .wrist p { margin: 24px auto 64px; }
-.watches { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: end; gap: clamp(16px, 2.6vw, 40px); max-width: 1180px; margin-inline: auto; }
+.watches { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.6vw, 40px); max-width: 1180px; margin-inline: auto; }
 .watches figure { margin: 0; container-type: inline-size; }
 .watches .watch { --w: 100cqw; }
 .watches figcaption { min-height: 2.7em; margin-top: 18px; color: var(--mist); font-size: 1.0625rem; line-height: 1.35; text-wrap: balance; }
