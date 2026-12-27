@@ -141,18 +141,34 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .steps h3 { margin-bottom: 16px; font-size: clamp(1.75rem, 3vw, 2.75rem); }
 .steps .phone + article { margin-top: 56px; }
 
-.widgets { max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
-.widgets h2 { margin-bottom: 24px; }
+/* The wide widget's pages slide through one iPhone. Sizes on its screen are in --pt, an iPhone's own points. */
+.widgets { --w: min(360px, 86vw); --pt: calc(var(--w) * .936 / 402); --caption: 3.4em; padding-inline: 0; overflow: clip; text-align: center; }
+.widgets > h2, .widgets > p { margin-inline: var(--gutter); }
+.widgets > p { max-width: none; margin-top: 24px; text-wrap: balance; }
 .widgets p, .widgets figcaption { color: var(--mist); }
 .widgets strong { color: var(--headlight); font-weight: 600; }
-.shelf { display: grid; gap: 48px; margin-top: 64px; }
-.pair { display: flex; gap: 28px; }
-.shelf figure { flex: 1; min-width: 0; margin: 0; }
-.shelf .wide { flex-grow: 2.159; } /* A wide widget's shape, so both pictures are equally tall. */
-.shelf figure > img, .on-widget img { width: 100%; border-radius: 14.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
-.shelf .wide > img, .on-widget img { border-radius: 6.7% / 14.5%; }
-.shelf .frame { aspect-ratio: 1; }
-.shelf figcaption, .storm figcaption { position: relative; margin-top: 18px; } /* Above the shadow of its picture. */
+.pages { display: flex; justify-content: center; width: fit-content; margin: 40px auto 28px; padding: 5px; border-radius: 99px; background: var(--panel); }
+.pages a { padding: 9px clamp(8px, 2.9vw, 24px); white-space: nowrap; border-radius: 99px; color: var(--mist); font-size: 1rem; text-decoration: none; transition: background .3s, color .3s; }
+.pages a:not([aria-current]):hover { color: var(--headlight); }
+.pages [aria-current] { background: var(--headlight); color: var(--ink); }
+.stage { display: grid; background: radial-gradient(closest-side, #1f4a58, transparent); }
+.stage > * { grid-area: 1 / 1; }
+.home { justify-self: center; margin-top: var(--caption); padding-bottom: 0; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; mask-image: linear-gradient(#000 78%, transparent); }
+.home::after { top: calc(var(--w) * .066); height: calc(var(--w) * .087); }
+.screen { display: flex; justify-content: space-between; height: calc(530 * var(--pt)); padding: calc(269 * var(--pt)) calc(33.3 * var(--pt)) 0; border-radius: calc(var(--w) * .135) calc(var(--w) * .135) 0 0; background: linear-gradient(170deg, #17374c, #2f6673 60%, #62a99f); }
+.home .screen img { width: calc(155.3 * var(--pt)); height: calc(155.3 * var(--pt)); border-radius: 14.5%; }
+.slides { position: relative; display: flex; gap: calc(60 * var(--pt)); height: fit-content; padding-inline: calc(50% - 167.65 * var(--pt)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides figure { flex: none; width: calc(335.3 * var(--pt)); margin: 0; padding-bottom: 24px; scroll-snap-align: center; }
+.slides figcaption { display: grid; align-content: start; height: var(--caption); line-height: 1.4; text-wrap: balance; }
+.slides img { width: 100%; margin-top: calc(var(--w) * .032 + 90 * var(--pt)); border-radius: 6.7% / 14.5%; }
+.js .slides figure > * { transition: opacity .4s, scale .4s; }
+.js .slides figure:not(.active) figcaption { opacity: 0; }
+.js .slides figure:not(.active) img { opacity: .6; scale: .92; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 48px; max-width: 1180px; margin: 24px auto 0; padding-inline: var(--gutter); text-align: left; }
+.notes p { margin: 0; }
+.on-widget img { width: 100%; border-radius: 6.7% / 14.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
+.storm figcaption { position: relative; margin-top: 18px; } /* Above the shadow of its picture. */
 
 /* A window onto part of a phone. */
 .frame { min-height: 0; overflow: clip; border-radius: 28px; background: linear-gradient(160deg, var(--panel), #2f6673); container-type: inline-size; }
@@ -203,8 +219,7 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .storm .advice .phone { --w: 86cqw; margin-block: 0; }
 /* Each window shows the part its caption is about. */
 .car-row .phone { --w: 56cqw; margin-top: -50cqw; }
-.edit .frame, .switches { display: flex; align-items: center; justify-content: center; }
-.edit img, .switches img { width: 88cqw; border-radius: 4cqw; }
+.switches { display: flex; align-items: center; justify-content: center; }
 .switches img { width: 66cqw; border-radius: 3cqw; }
 .weather .note { margin-top: 48px; }
 
@@ -357,11 +372,9 @@ footer p { max-width: 90ch; }
   .dashboards { grid-template-columns: 1fr; justify-items: center; }
   .dashboards .phone:not(.sideways) { --w: 250px; margin-inline: auto; }
   .dashboards figcaption, .dashboards figure:last-child figcaption { margin-inline: auto; text-align: center; }
-  .pair { display: contents; }
-  .shelf { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
-  .shelf .wide, .shelf .edit, .storm .glance, .storm .on-widget, .storm .half { grid-column: 1 / -1; }
-  .shelf .wide { order: -1; }
-  .shelf .edit { order: 1; }
+  .storm .glance, .storm .on-widget, .storm .half { grid-column: 1 / -1; }
+  .notes { grid-template-columns: 1fr; }
+  .slides { gap: calc(36 * var(--pt)); } /* The next page peeks out beside the iPhone. */
   .controls { grid-template-columns: 1fr; }
   .controls-copy { order: -1; }
   .outlook .frame { grid-template: none; gap: 7cqw; aspect-ratio: auto; padding: 7cqw; }
@@ -369,7 +382,7 @@ footer p { max-width: 90ch; }
   .outlook .frame > img { width: 76cqw; border-radius: 6cqw; }
   .weather h3 { margin-top: 64px; }
   .storm { grid-template-columns: 1fr; gap: 40px; }
-  .shelf .frame, .storm .frame { max-width: 420px; }
+  .storm .frame { max-width: 420px; }
   .storm .frame { aspect-ratio: 1; }
   .storm .on-widget .frame { padding: 9% 7%; }
   .car-row .phone { --w: 82cqw; margin-top: -66cqw; }
@@ -432,5 +445,6 @@ footer p { max-width: 90ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .js .slides figure > *, .pages a { transition: none; }
   .lit::before, .lit::after { animation: none; }
 }

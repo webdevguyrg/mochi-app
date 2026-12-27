@@ -22,8 +22,8 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15e3f90d">
-<script src="script.js?v=974d661e" defer></script>
+<link rel="stylesheet" href="style.css?v=8b2240de">
+<script src="script.js?v=ec5535e3" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,43 +162,44 @@
 </section>
 
 <section class="widgets" id="widgets">
-  <div class="widgets-copy">
-    <h2>Your Tesla on your Home Screen</h2>
-    <p>The wide widget has four pages, and a tap on its edge switches between them. See your car, use its buttons, find where you parked or check for weather warnings.</p>
-    <p>Lock up, start the climate or defrost, turn on Sentry Mode, flash or honk right from the widget, once your iPhone is unlocked.</p>
-    <p>Unlock, trunk, frunk, windows and charge port open Mochi first, so it can check that it's you or ask if you're sure.</p>
-  </div>
-  <div class="shelf">
-    <div class="pair">
-      <figure class="wide">
+  <h2>Your Tesla on your Home Screen</h2>
+  <p>One widget, four pages. Try them here. On your iPhone, a tap on the widget's edge switches the page.</p>
+  <nav class="pages" aria-label="Widget pages">
+    <a href="#widget-car" aria-current="true">Your car</a>
+    <a href="#widget-buttons">Buttons</a>
+    <a href="#widget-map">Map</a>
+    <a href="#widget-weather">Weather</a>
+  </nav>
+  <div class="stage">
+    <div class="phone home">
+      <div class="screen">
+        <img loading="lazy" src="images/widget-small.webp" width="466" height="466" alt="Small car widget: 79% battery, 236 miles, parked, locked, Sentry Mode on, with a lock button">
+        <img loading="lazy" src="images/widget-maintenance.webp" width="466" height="466" alt="Small maintenance widget: rotate tires, due in 290 miles">
+      </div>
+    </div>
+    <div class="slides" tabindex="0" role="region" aria-label="The widget's four pages">
+      <figure id="widget-car">
+        <figcaption><strong>Your car at a glance,</strong> with four buttons.</figcaption>
         <img loading="lazy" src="images/widget-car.webp" width="1006" height="466" alt="Wide widget, car page: 79% battery, Sentry Mode on, 236 miles, parked, locked, trunks and windows closed, with buttons for unlock, climate, trunk and flash">
-        <figcaption><strong>Your car</strong> at a glance, with three lines and four buttons.</figcaption>
       </figure>
-      <figure>
-        <img loading="lazy" src="images/widget-small.webp" width="466" height="466" alt="Small widget: 79% battery, 236 miles, parked, locked, Sentry Mode on, with a lock button">
-        <figcaption><strong>Small</strong> has two lines and one button.</figcaption>
-      </figure>
-    </div>
-    <div class="pair">
-      <figure>
-        <img loading="lazy" src="images/widget-open.webp" width="466" height="466" alt="Small widget with warnings in red: 14% battery, 42 miles, parked and unlocked">
-        <figcaption><strong>Red</strong> means something needs a look.</figcaption>
-      </figure>
-      <figure class="wide">
-        <img loading="lazy" src="images/widget-buttons.webp" width="1006" height="466" alt="Wide widget, buttons page: frunk, windows, honk, wake, climate off, defrost, Sentry on and charge port">
+      <figure id="widget-buttons">
         <figcaption><strong>Up to eight more buttons</strong> on the second page.</figcaption>
+        <img loading="lazy" src="images/widget-buttons.webp" width="1006" height="466" alt="Wide widget, buttons page: frunk, windows, honk, wake, climate off, defrost, Sentry on and charge port">
       </figure>
-    </div>
-    <div class="pair">
-      <figure class="wide">
+      <figure id="widget-map">
+        <figcaption><strong>Where you parked,</strong> with directions back.</figcaption>
         <img loading="lazy" src="images/widget-map.webp" width="1006" height="466" alt="Wide widget, map page: a parked car on a map with its address, when it was seen there, and a Directions button">
-        <figcaption><strong>Where you parked,</strong> with directions back to your car.</figcaption>
       </figure>
-      <figure class="edit">
-        <div class="frame"><img loading="lazy" src="images/widget-edit.webp" width="916" height="687" alt="The Edit Widget screen, with a choice for each button on the second page"></div>
-        <figcaption><strong>You choose</strong> every line and button.</figcaption>
+      <figure id="widget-weather">
+        <figcaption><strong>Official U.S. warnings</strong> for where your car is.</figcaption>
+        <img loading="lazy" src="images/widget-weather.webp" width="1006" height="466" alt="Wide widget, weather page: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 6:00 PM in orange, when the car was seen and when Mochi checked">
       </figure>
     </div>
+  </div>
+  <div class="notes">
+    <p><strong>One tap.</strong> Lock up, start the climate or defrost, turn on Sentry Mode, flash or honk right from the widget, once your iPhone is unlocked.</p>
+    <p><strong>Checked first.</strong> Unlock, trunk, frunk, windows and charge port open Mochi, so it can check that it's you or ask if you're sure.</p>
+    <p><strong>Yours to arrange.</strong> Small or wide, with the lines and buttons you choose. Red means something needs a look.</p>
   </div>
 </section>
 
