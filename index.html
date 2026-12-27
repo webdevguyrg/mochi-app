@@ -22,7 +22,7 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9c9d618d">
+<link rel="stylesheet" href="style.css?v=15e3f90d">
 <script src="script.js?v=974d661e" defer></script>
 <script type="application/ld+json">
 {
@@ -209,7 +209,7 @@
     <p>Keep the buttons you use most one swipe away. Pick from 15 for Control Center, your Lock Screen, or the Action button if your iPhone has one.</p>
     <p><strong>One tap, once your iPhone is unlocked:</strong> lock, climate, defrost, Sentry on, flash, honk and wake.</p>
     <p><strong>Asks you first:</strong> unlock, trunk, frunk, windows and charge port open Mochi, so it can check that it's you or ask if you're sure.</p>
-    <p><strong>Straight to the screen:</strong> your drive dashboard and weather warnings.</p>
+    <p><strong>Straight to the screen:</strong> your drive dashboard and the weather.</p>
   </div>
 </section>
 
@@ -250,23 +250,32 @@
 </section>
 
 <section class="weather" id="weather">
-  <h2>Weather warnings for where your car is</h2>
-  <p>Mochi sends you the National Weather Service's official warnings, such as tornadoes and flash floods.</p>
+  <h2>The weather where your car is</h2>
+  <p>Mochi shows the forecast for your car's place, even when you're somewhere else. Official U.S. warnings always come first.</p>
+  <figure class="outlook">
+    <div class="frame">
+      <div class="phone"><img loading="lazy" src="images/weather-page.webp" width="800" height="1734" alt="Mochi's weather page for Cape Canaveral, Florida: 67 degrees and partly cloudy, high 75, low 59, then the next 24 hours with the chance of rain"></div>
+      <img loading="lazy" src="images/weather-days.webp" width="800" height="1149" alt="The next 10 days, each with its sky, chance of rain, low and high, from Apple Weather">
+    </div>
+    <figcaption><strong>Now, the next 24 hours and 10 days,</strong> with the chance of rain or snow. Your main screen shows the next 5 hours.</figcaption>
+  </figure>
+  <h3>Official warnings, first in line</h3>
+  <p>Mochi sends you the National Weather Service's warnings for where your car is, such as tornadoes and flash floods.</p>
   <div class="storm">
     <figure class="glance">
-      <div class="frame"><div class="phone"><img loading="lazy" src="images/weather-driving.webp" width="800" height="1734" alt="Weather while driving: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 2:00 PM in orange, and the words More when you're parked"></div></div>
-      <figcaption><strong>Simple while you drive.</strong> You see what it is and when it ends. The details wait until you're parked.</figcaption>
+      <div class="frame"><div class="phone"><img loading="lazy" src="images/weather-driving.webp" width="800" height="1734" alt="Weather while driving: a Severe Thunderstorm Warning until 3:33 PM in red, then 74 degrees and partly cloudy, and the next 3 hours with the chance of rain"></div></div>
+      <figcaption><strong>Simple while you drive.</strong> Warnings come first, in large type, then the weather now and for the next 3 hours. The details wait until you're parked.</figcaption>
     </figure>
     <figure class="advice">
       <div class="frame"><div class="phone"><img loading="lazy" src="images/weather-warning.webp" width="800" height="1734" alt="A sample Flash Flood Warning in full, with its end time, what to do and the details"></div></div>
       <figcaption><strong>What to do,</strong> in the Weather Service's own words.</figcaption>
     </figure>
     <figure class="on-widget">
-      <img loading="lazy" src="images/widget-weather.webp" width="1006" height="466" alt="Wide widget, weather page: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 6:00 PM in orange, when the car was seen and when Mochi checked">
+      <div class="frame"><img loading="lazy" src="images/widget-weather.webp" width="1006" height="466" alt="Wide widget, weather page: Flash Flood Warning until 11:45 AM in red, Tornado Watch until 6:00 PM in orange, when the car was seen and when Mochi checked"></div>
       <figcaption><strong>On your widget,</strong> with the time of the last check.</figcaption>
     </figure>
     <figure class="half">
-      <div class="frame car-row"><div class="phone"><img loading="lazy" src="images/weather-car.webp" width="800" height="1734" alt="Mochi's main screen with a Flash Flood Warning under the favorite buttons, and one more where the car is"></div></div>
+      <div class="frame car-row"><div class="phone"><img loading="lazy" src="images/weather-car.webp" width="800" height="1734" alt="Mochi's main screen with a Flash Flood Warning and one more under the favorite buttons, above the next 5 hours"></div></div>
       <figcaption><strong>On your main screen,</strong> right under your buttons.</figcaption>
     </figure>
     <figure class="half">
@@ -274,7 +283,7 @@
       <figcaption><strong>Two switches.</strong> Warnings are for danger now or very soon. Watches are for danger that may come later.</figcaption>
     </figure>
   </div>
-  <p class="note">United States only. The Weather Service gets your car's last known place, rounded to about a mile, without your name or car. Keep your iPhone's own emergency alerts on too.</p>
+  <p class="note">The forecast comes from Apple Weather. Your iPhone sends Apple your car's last known place, rounded to about a mile. Warnings are for the United States only. The Weather Service gets your car's last known place, rounded to about a mile, without your name or car. Keep your iPhone's own emergency alerts on too. More in the <a href="privacy/">privacy policy</a>.</p>
 </section>
 
 <section class="service">
@@ -380,6 +389,7 @@
         <div><dt>Control Center buttons</dt><dd>15 to choose from, for Control Center, your Lock Screen or the Action button.</dd></div>
         <div><dt>Maintenance widgets</dt><dd>What's due next, on your Home Screen and Lock Screen.</dd></div>
         <div><dt>Car alerts</dt><dd>Someone near your car, unlocked, trunk or window open, charging stopped, low battery, low tire.</dd></div>
+        <div><dt>Weather forecast</dt><dd>Now, the next 24 hours and 10 days where your car is, from Apple Weather.</dd></div>
         <div><dt>Weather warnings</dt><dd>Official U.S. warnings and watches for where your car is, each with its own switch.</dd></div>
       </dl>
     </details>
@@ -403,6 +413,7 @@
       <tr><th scope="row">Battery health over time</th><td class="gap">Single checks, no history</td><td>Yes, compared with the first reading</td></tr>
       <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes, on your iPhone</td></tr>
       <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm, break&#8209;in attempt or sudden jolt</td><td>Yes</td></tr>
+      <tr><th scope="row">Weather forecast for where your car is</th><td class="gap">On the car's screen, by the hour, with a paid plan</td><td>Yes, on your iPhone, by the hour and for 10 days</td></tr>
       <tr><th scope="row">Official weather warnings for where your car is</th><td class="gap">Only for Powerwall homes. The car's screen flags severe weather at your destination</td><td>Yes, in the U.S.</td></tr>
       <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, favorites, buttons and sections</td></tr>
       <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>

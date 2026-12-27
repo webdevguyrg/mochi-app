@@ -149,8 +149,8 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .pair { display: flex; gap: 28px; }
 .shelf figure { flex: 1; min-width: 0; margin: 0; }
 .shelf .wide { flex-grow: 2.159; } /* A wide widget's shape, so both pictures are equally tall. */
-.shelf figure > img, .on-widget > img { width: 100%; border-radius: 14.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
-.shelf .wide > img, .on-widget > img { border-radius: 6.7% / 14.5%; }
+.shelf figure > img, .on-widget img { width: 100%; border-radius: 14.5%; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
+.shelf .wide > img, .on-widget img { border-radius: 6.7% / 14.5%; }
 .shelf .frame { aspect-ratio: 1; }
 .shelf figcaption, .storm figcaption { position: relative; margin-top: 18px; } /* Above the shadow of its picture. */
 
@@ -183,6 +183,13 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .weather h2 { margin-bottom: 24px; }
 .weather p, .weather figcaption { color: var(--mist); }
 .weather strong { color: var(--headlight); font-weight: 600; }
+/* The forecast: the weather page beside its last part, where Apple Weather is named. */
+.outlook { margin: 64px 0 0; }
+.outlook .frame { display: grid; grid-template: 100% / 1fr 1fr; justify-items: center; align-items: center; aspect-ratio: 1.6; padding-inline: 6%; }
+.outlook .phone { --w: 34cqw; align-self: start; margin-top: 6cqw; }
+.outlook .frame > img { width: 37cqw; border-radius: 28px; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
+.outlook figcaption { margin-top: 18px; }
+.weather h3 { margin: 88px 0 16px; }
 /* Two wide pictures beside a tall one, then two halves. */
 .storm { display: grid; grid-template-columns: 1fr .55fr .45fr 1.1fr; gap: 48px 28px; margin-top: 64px; }
 .storm figure { margin: 0; }
@@ -190,11 +197,12 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .storm .half { grid-column: span 2; }
 .storm .advice { grid-area: 1 / 4 / 3; display: flex; flex-direction: column; }
 .storm .frame { aspect-ratio: 1.6; }
-.storm .glance .phone { --w: 50cqw; margin-top: 7cqw; }
+.storm .on-widget .frame { aspect-ratio: auto; padding: 8% 17%; }
+.storm .glance .phone { --w: 36cqw; margin-top: 4cqw; } /* Down to where Apple Weather is named. */
 .storm .advice .frame { flex: 1; aspect-ratio: auto; display: grid; align-items: center; }
 .storm .advice .phone { --w: 86cqw; margin-block: 0; }
 /* Each window shows the part its caption is about. */
-.car-row .phone { --w: 56cqw; margin-top: -38cqw; }
+.car-row .phone { --w: 56cqw; margin-top: -50cqw; }
 .edit .frame, .switches { display: flex; align-items: center; justify-content: center; }
 .edit img, .switches img { width: 88cqw; border-radius: 4cqw; }
 .switches img { width: 66cqw; border-radius: 3cqw; }
@@ -356,12 +364,17 @@ footer p { max-width: 90ch; }
   .shelf .edit { order: 1; }
   .controls { grid-template-columns: 1fr; }
   .controls-copy { order: -1; }
+  .outlook .frame { grid-template: none; gap: 7cqw; aspect-ratio: auto; padding: 7cqw; }
+  .outlook .phone { --w: 76cqw; height: 95cqw; margin-top: 0; overflow: clip; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; }
+  .outlook .frame > img { width: 76cqw; border-radius: 6cqw; }
+  .weather h3 { margin-top: 64px; }
   .storm { grid-template-columns: 1fr; gap: 40px; }
   .shelf .frame, .storm .frame { max-width: 420px; }
   .storm .frame { aspect-ratio: 1; }
-  .car-row .phone { --w: 82cqw; margin-top: -52cqw; }
+  .storm .on-widget .frame { padding: 9% 7%; }
+  .car-row .phone { --w: 82cqw; margin-top: -66cqw; }
   .switches img { width: 88cqw; border-radius: 4cqw; }
-  .storm .glance .phone { --w: 76cqw; margin-top: 9cqw; }
+  .storm .glance .phone { --w: 57cqw; margin-top: 5cqw; }
   .storm .advice { grid-area: auto; }
   .storm .advice .frame { flex: none; aspect-ratio: 1; align-items: start; }
   .storm .advice .phone { margin-top: 9cqw; }
