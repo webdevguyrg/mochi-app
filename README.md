@@ -1,6 +1,6 @@
 # Mochi Driver website
 
-The public page for Mochi Driver ("Mochi" for short), an iPhone and Apple Watch app for Tesla owners: https://mochidriver.com
+The public page for Mochi Driver ("Mochi" for short), an iPhone and Apple Watch app for your car: https://mochidriver.com
 
 ## How it's built
 
