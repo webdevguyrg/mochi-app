@@ -39,6 +39,7 @@
       <li>Your car's last status, including the last place it was seen.</li>
       <li>Codes that keep your iPhone and Watch signed in. The server can recognize them but can't read them back.</li>
       <li>If you allow alerts: the address Apple uses to reach your iPhone, which alerts you turned on or off, and which weather warnings you already got, including the counties they cover and whether they were on your route.</li>
+      <li>Only if you set a home in Mochi, which is optional: your home as a point on the map, without the address. You choose it from an address or from where your car is at that moment. It's used only to skip the alerts you choose while your car is within about 500 feet of it. It's deleted when you go back to your Tesla's home, or when you delete your data.</li>
       <li>How much you've used Tesla's service this month, because Tesla charges for it.</li>
     </ul>
     <p><strong>Only if you turn on trip history:</strong></p>
@@ -46,7 +47,7 @@
       <li>Your drives with their routes, times, distance and energy use.</li>
       <li>Charging, battery and tire pressure. Power, temperatures and arrival estimates are only shown live during a drive and not saved.</li>
       <li>When locks, doors, windows and Sentry Mode change.</li>
-      <li>Whether someone is in the driver's seat, and whether the car is at home or work.</li>
+      <li>Whether someone is in the driver's seat, and whether the car is at home or work. If you choose to skip alerts at home, this is used for that too.</li>
       <li>While your car navigates: its planned route. It's used only for the weather and official warnings along the way and is never saved.</li>
       <li>Only if you also turn on update alerts, which are optional and off at first: your car's software version, the number of a new one, and how far the download and installation are. They're used only for the update card and the two update alerts. Only the latest values are kept, and they aren't saved in your trip history.</li>
     </ul>
@@ -88,7 +89,7 @@
     <ul class="points">
       <li>Tesla handles your sign-in, your car's readings and the controls you use. Places you send to your car also go through Tesla. Tesla may use the information it gets this way under its own <a href="https://www.tesla.com/legal/privacy">Customer Privacy Notice</a>.</li>
       <li><strong>Google Cloud</strong> rents out the server, which is in the United States. All of the server's data is on Google's disks.</li>
-      <li><strong>Apple</strong> delivers alerts, which can include your car's name and the number of a software update. If you allow alerts and trip history is on, Mochi's server also sends your iPhone silent messages through Apple when a lock, door, trunk or window changes or a drive ends, so the widget can update. They don't say which car it was or what changed. Apple also provides the maps, turns places into addresses and answers your place searches, so it receives those places and searches. While Mochi shows the weather, in the app or on the widget, your iPhone sends Apple your car's last known place, rounded to about a mile, for the forecast, the town's name and the time zone there.</li>
+      <li><strong>Apple</strong> delivers alerts, which can include your car's name and the number of a software update. If you allow alerts and trip history is on, Mochi's server also sends your iPhone silent messages through Apple when a lock, door, trunk or window changes or a drive ends, so the widget can update. They don't say which car it was or what changed. Apple also provides the maps, turns places into addresses and answers your place searches, including an address you look up to set your home, so it receives those places and searches. While Mochi shows the weather, in the app or on the widget, your iPhone sends Apple your car's last known place, rounded to about a mile, for the forecast, the town's name and the time zone there.</li>
       <li><strong>Apple, for the weather on your route:</strong> While your car is navigating and the dashboard shows the weather on your route, your iPhone sends Apple up to 12 places at a time along the rest of the route, which can include where it ends. Each is rounded to about a mile. Apple uses them to return the forecast, the names of those places and their time zones. Mochi doesn't send your name, your Tesla account or your car's identity with them, and its server doesn't save your planned route. On a large screen, such as an unfolded iPhone, this weather shows next to the Pro dashboard. You can turn it off with "Live weather" in the dashboard settings.</li>
       <li><strong>Apple's TestFlight</strong> installs the test version. It shares crash reports, basic details about your device and the feedback you send with Mochi's developer.</li>
       <li><strong>The U.S. Energy Information Administration</strong> provides average gas prices. Mochi's server asks for a region, never for you or your car.</li>
