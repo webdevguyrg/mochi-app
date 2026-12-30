@@ -293,10 +293,16 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 
 .alerts, .all, .compare, .security, .sources, .questions { max-width: calc(1180px + 2 * var(--gutter)); margin-inline: auto; }
 .lead { margin-top: 16px; color: var(--mist); font-size: 1.25rem; }
-.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+.tiles { display: grid; gap: 16px; margin-top: 48px; }
 .tile { position: relative; overflow: clip; padding: 32px; border-radius: 28px; background: var(--panel); }
 .tile p { margin-top: 10px; max-width: 40ch; }
+.choose { display: grid; align-items: center; gap: 24px 32px; }
+.tile-switches { display: block; width: min(100%, 380px); height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); }
 .tile.wide { grid-column: 1 / -1; }
+@media (min-width: 1100px) {
+  .tiles { grid-template-columns: 1.9fr 1fr; }
+  .choose { grid-template-columns: 1fr minmax(0, 340px); }
+}
 .tile.night { min-height: 340px; padding: 44px; background: linear-gradient(100deg, var(--panel) 40%, #2f6673); }
 .tile.night h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
 .tile.night p { max-width: min(40ch, 54%); }
@@ -527,7 +533,7 @@ footer p { max-width: 90ch; }
   .update-news .on-widget .frame { padding: 9% 7%; }
   .service { grid-template-columns: 1fr; gap: 0; }
   .service-copy { order: -1; padding-bottom: 0; }
-  .tiles, dl, .notify, .pledges { grid-template-columns: 1fr; }
+  dl, .notify, .pledges { grid-template-columns: 1fr; }
   .pledges li { padding: 26px 28px 28px; }
   .facts { grid-template-columns: 1fr; gap: 24px; }
   .facts li { display: grid; grid-template-columns: 32px 1fr; column-gap: 18px; }
