@@ -219,6 +219,22 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .storm .glance .phone { --w: 36cqw; margin-top: 4cqw; } /* Down to where Apple Weather is named. */
 .storm .advice .frame { flex: 1; aspect-ratio: auto; display: grid; align-items: center; }
 .storm .advice .phone { --w: 86cqw; margin-block: 0; }
+/* Software updates */
+.updates > p { margin-top: 24px; }
+.updates p, .updates figcaption { color: var(--mist); }
+.updates strong { color: var(--headlight); }
+.updates figure { margin: 0; }
+.updates figcaption { position: relative; margin-top: 18px; }
+.updates .progress { margin-top: 48px; }
+.progress .frame { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; padding: 6%; }
+.progress img { width: 100%; border-radius: 3cqw; box-shadow: 0 30px 60px -20px rgb(5 14 25 / .7); }
+.update-news { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px 28px; margin-top: 48px; }
+.update-news figure:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+.alerts-shot { flex: 1; aspect-ratio: .8; }
+.alerts-shot img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.update-news .on-widget .frame { padding: 8% 15%; }
+.update-news .switches { padding-block: 8%; }
+
 /* Each window shows the part its caption is about. */
 .car-row .phone { --w: 56cqw; margin-top: -50cqw; }
 .switches { display: flex; align-items: center; justify-content: center; }
@@ -404,6 +420,12 @@ footer p { max-width: 90ch; }
   .storm .advice { grid-area: auto; }
   .storm .advice .frame { flex: none; aspect-ratio: 1; align-items: start; }
   .storm .advice .phone { margin-top: 9cqw; }
+  .progress .frame { grid-template-columns: 1fr; gap: 6cqw; padding: 7%; }
+  .progress img { border-radius: 6cqw; }
+  .update-news { grid-template-columns: 1fr; gap: 40px; }
+  .alerts-shot { flex: none; aspect-ratio: 1; }
+  .update-news figure:first-child { grid-row: auto; }
+  .update-news .on-widget .frame { padding: 9% 7%; }
   .service { grid-template-columns: 1fr; gap: 0; }
   .service-copy { order: -1; padding-bottom: 0; }
   .tiles, dl, .notify, .pledges { grid-template-columns: 1fr; }
