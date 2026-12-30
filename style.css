@@ -20,7 +20,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+html { scroll-behavior: smooth; scroll-padding-top: 124px; }
 body {
   background: var(--night);
   color: var(--headlight);
