@@ -172,6 +172,9 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .dashboards .phone { --w: min(270px, 23vw); }
 .dashboards figcaption { margin-top: 28px; max-width: 52ch; }
 .dashboards figure:last-child figcaption { max-width: 270px; }
+.gps { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 64px auto 0; font-size: .9375rem; }
+.gps svg { flex: none; width: 28px; color: var(--green); }
+.gps span { max-width: 68ch; text-wrap: pretty; }
 .sideways { width: 100%; padding: 1.5%; border-radius: 7.6% / 16%; }
 .sideways img { border-radius: 6.4% / 13.6%; }
 .sideways::after { top: 50%; left: 2.6%; width: 1.9%; height: 27%; translate: 0 -50%; }
