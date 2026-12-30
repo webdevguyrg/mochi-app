@@ -325,7 +325,8 @@ dd { margin: 0; color: var(--mist); }
 .topic { display: grid; grid-template-columns: 1fr 230px; gap: 4px 36px; align-items: start; padding: 28px 36px; border-radius: 28px; background: var(--panel); }
 .topic[hidden], .js .topic h3 { display: none; }
 .topic h3, .same { grid-column: 1 / -1; }
-.topic:last-child table { grid-column: 1 / -1; }
+.topic:last-of-type table { grid-column: 1 / -1; }
+.topics .note { grid-column: -2 / -1; justify-self: center; margin-top: 8px; text-align: center; text-wrap: balance; }
 .shot { height: 474px; margin-top: 8px; border: 1px solid #40566c; border-radius: 30px; overflow: hidden; }
 .shot.small { height: auto; border-radius: 46px; }
 .same { columns: 2; column-gap: 40px; margin: 0; padding: 20px 0 0 1.5em; border-top: 1px solid var(--line); list-style: "\2713\00a0\00a0"; }
