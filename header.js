@@ -9,12 +9,10 @@
   const shell = car.querySelector('.shell');
   const wheels = car.querySelectorAll('.wheel');
   const asphalt = header.querySelector('.asphalt');
-  const dashes = header.querySelector('.dashes');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const HEIGHT = 80;   // of the drawings
   const CAMERA = .55;  // how far the view follows the car, for each pixel that it drives
-  const DASH = 44;     // one dash of the road with its gap
   const FORWARD = 1500, REVERSE = 1200; // the most pixels per second
 
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -118,7 +116,6 @@
     const driven = place - stops[0];
     const view = (calm.matches ? 0 : driven * CAMERA) + slid;
     for (const { depth, svg } of layers) svg.style.transform = `translate3d(${-view * depth}px, 0, 0)`;
-    dashes.style.transform = `translate3d(${-(view % DASH)}px, 0, 0)`;
     car.style.transform = `translate3d(${menuLeft + place - slid}px, 0, 0)`;
     shell.style.transform = `rotate(${lean}deg)`;
     const angle = (driven + (calm.matches ? 0 : driven * CAMERA)) / wheelSize * 180 / Math.PI % 360;
