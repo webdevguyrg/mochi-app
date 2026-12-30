@@ -27,7 +27,7 @@ python3 -m http.server
 
 GitHub Pages serves the `main` branch, so every push goes live within a few minutes. Turn this on or off under Settings > Pages.
 
-The domain is registered at GoDaddy. Its DNS has four A records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153) and a CNAME from `www` to `webdevguyrg.github.io`. The `CNAME` file here tells GitHub which domain to use, so keep it.
+The domain is registered at GoDaddy. Its DNS has four A records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153) and a CNAME from `www` to this account's `github.io` address. The `CNAME` file here tells GitHub which domain to use, so keep it.
 
 ## The launch form
 
