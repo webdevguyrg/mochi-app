@@ -86,7 +86,7 @@ form.addEventListener('submit', async event => {
     const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Web3Forms answered ${response.status}`);
     form.reset();
-    status.textContent = "Thanks. You'll hear from us when Mochi launches.";
+    status.textContent = "Thanks. You'll get an email when Mochi launches.";
   } catch (error) {
     console.error(error);
     status.textContent = "That didn't send. Check your connection and try again.";
