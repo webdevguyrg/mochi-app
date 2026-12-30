@@ -14,7 +14,7 @@ Plain HTML, CSS and a little JavaScript. There's nothing to build or install.
 | `script.js` | The phone that follows the text, the widget's pages, the topics in the comparison, and sending the launch form |
 | `header.js` | The car that drives along the menu |
 | `stamp.sh` | Run it before committing a change to a stylesheet or the script. It gives them a new address, so browsers never mix a new page with an old copy |
-| `images/`, `fonts/` | Screenshots, drawings and the Jost font with its license |
+| `images/`, `fonts/` | Screenshots, drawings and the Jost font and Phosphor icons with their licenses. The icons are in `index.html` |
 | `robots.txt`, `sitemap.xml` | For search engines. Change the date in the sitemap when the page changes |
 
 To see it on your own computer, run this in the folder and open http://localhost:8000:

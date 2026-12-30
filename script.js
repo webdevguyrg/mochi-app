@@ -52,7 +52,7 @@ topics.forEach((topic, i) => {
   const tab = document.createElement('button');
   tab.type = 'button';
   tab.id = `topic-tab-${i}`;
-  tab.textContent = topic.querySelector('h3').textContent;
+  tab.append(...topic.querySelector('h3').cloneNode(true).childNodes); // Its icon and name.
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', topic.id = `topic-${i}`);
   topic.setAttribute('role', 'tabpanel');
