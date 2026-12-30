@@ -319,15 +319,15 @@ dd { margin: 0; color: var(--mist); }
 .tabs button { padding: 13px 16px; border: 0; border-radius: 16px; background: none; color: var(--mist); font: 500 1.125rem/1.3 var(--display); text-align: left; cursor: pointer; }
 .tabs [aria-selected="false"]:hover { color: var(--headlight); }
 .tabs [aria-selected="true"] { background: var(--headlight); color: var(--ink); }
-.topic { display: grid; grid-template-columns: 1fr 230px; gap: 24px 36px; align-items: start; padding: 28px 36px; border-radius: 28px; background: var(--panel); }
+.topic { display: grid; grid-template-columns: 1fr 230px; gap: 4px 36px; align-items: start; padding: 28px 36px; border-radius: 28px; background: var(--panel); }
 .topic[hidden], .js .topic h3 { display: none; }
 .topic h3, .same { grid-column: 1 / -1; }
 .topic:last-child table { grid-column: 1 / -1; }
 .shot { height: 474px; margin-top: 8px; border: 1px solid #40566c; border-radius: 30px; overflow: hidden; }
 .shot.small { height: auto; border-radius: 46px; }
-.same h4 { margin-bottom: 14px; font: 500 1.5rem/1.2 var(--display); }
-.same ul { columns: 2; column-gap: 40px; margin: 0; padding: 0; list-style: none; }
+.same { columns: 2; column-gap: 40px; margin: 0; padding: 20px 0 0 1.5em; border-top: 1px solid var(--line); list-style: "\2713\00a0\00a0"; }
 .same li { padding: 5px 0; break-inside: avoid; }
+.same ::marker { color: var(--green); }
 .js .topics { grid-template-columns: 256px 1fr; gap: 16px 26px; align-items: start; }
 table { width: 100%; border-collapse: collapse; line-height: 1.4; }
 th, td { width: 33%; padding: 16px 20px 16px 0; text-align: left; vertical-align: top; }
@@ -515,7 +515,7 @@ footer p { max-width: 90ch; }
   .tabs { flex-direction: row; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .tabs button { flex: none; gap: 8px; padding: 11px 18px 11px 15px; border-radius: 99px; background: var(--panel); font-size: 1.125rem; }
   .topic { padding: 16px 20px; border-radius: 22px; }
-  .same ul { columns: 1; }
+  .same { columns: 1; }
   /* The feature gets its own line, so both columns stay easy to read. */
   table, thead, tbody { display: block; font-size: 1rem; }
   tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 14px 0; }
