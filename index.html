@@ -22,8 +22,8 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=805f7dd1">
-<script src="script.js?v=ec5535e3" defer></script>
+<link rel="stylesheet" href="style.css?v=59dba3fc">
+<script src="script.js?v=d8bb6069" defer></script>
 <script src="header.js?v=864d0506" defer></script>
 <script type="application/ld+json">
 {
@@ -483,43 +483,87 @@
 <section class="compare" id="compare">
   <h2>What Mochi adds</h2>
   <p class="lead">Mochi works alongside your car's own app. Here are both, side by side.</p>
-  <div class="table" tabindex="0" role="region" aria-label="Comparison of your car's own app and Mochi">
-  <table>
-    <thead><tr><th scope="col">Feature</th><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Live drive dashboard</th><td class="gap">Speed, destination, arrival time and Self&#8209;Driving status</td><td>Yes, full screen, and you choose what it shows</td></tr>
-      <tr><th scope="row">Drive log with maps</th><td class="gap">No maps. Self&#8209;Driving miles by month, and trip times with Safety Score</td><td>Yes, with time, distance and estimated cost</td></tr>
-      <tr><th scope="row">Find a drive by place or date</th><td class="gap">Only by day, with Safety Score</td><td>Yes, or pick a range on the calendar</td></tr>
-      <tr><th scope="row">Last drive on your Apple Watch</th><td class="gap">No</td><td>Yes</td></tr>
-      <tr><th scope="row">Sentry, Dog and Camp Mode buttons in the Watch app</th><td class="gap">No</td><td>Yes</td></tr>
-      <tr><th scope="row">Delete a trip</th><td class="gap">No</td><td>Yes</td></tr>
-      <tr><th scope="row">Routes that delete themselves</th><td class="gap">No</td><td>Yes, after the time you choose</td></tr>
-      <tr><th scope="row">Battery health over time</th><td class="gap">Single checks, no history</td><td>Yes, compared with the first reading</td></tr>
-      <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes, on your iPhone</td></tr>
-      <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm, break&#8209;in attempt or sudden jolt</td><td>Yes, with buttons to flash the lights and honk</td></tr>
-      <tr><th scope="row">Weather forecast for where your car is</th><td class="gap">On the car's screen, by the hour, with a paid plan</td><td>Yes, by the hour and for 10 days, with the next 5 hours on the widget</td></tr>
-      <tr><th scope="row">Weather on your drive dashboard</th><td class="gap">On the car's screen, with a paid plan</td><td>Yes, with official U.S. warnings</td></tr>
-      <tr><th scope="row">Official weather warnings for where your car is</th><td class="gap">Only for Powerwall homes. The car's screen flags severe weather at your destination</td><td>Yes, in the U.S.</td></tr>
-      <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, favorites, buttons and sections</td></tr>
-      <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
-      <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices. Your own entries are on the car's screen</td><td>Yes, your own log with undo</td></tr>
-      <tr><th scope="row">Lock, trunks and windows</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Cabin temperature, heated and cooled seats, heated steering wheel</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Dog, Camp and Valet Mode</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Location, navigation and schedules</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Install software updates</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Apple Watch app and watch face battery</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Car widgets on your iPhone</th><td>Yes</td><td>Yes, with four pages, a parked car map, the weather and the buttons you choose</td></tr>
-      <tr><th scope="row">Control Center buttons</th><td>Yes</td><td>Yes, 15 to choose from</td></tr>
-      <tr><th scope="row">Charging history and cost</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Savings compared with gas</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Left unlocked alert</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Live cameras</th><td>Yes, with a paid plan</td><td>Opens the Tesla app</td></tr>
-      <tr><th scope="row">Price</th><td>Free</td><td>Not set yet</td></tr>
-    </tbody>
-  </table>
+  <div class="topics">
+    <div class="topic">
+      <h3>Drives</h3>
+      <table>
+        <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Live drive dashboard</th><td class="gap">Speed, destination, arrival time and Self&#8209;Driving status</td><td>Yes, full screen, and you choose what it shows</td></tr>
+        <tr><th scope="row">Drive log with maps</th><td class="gap">No maps. Self&#8209;Driving miles by month, and trip times with Safety Score</td><td>Yes, with time, distance and estimated cost</td></tr>
+        <tr><th scope="row">Find a drive by place or date</th><td class="gap">Only by day, with Safety Score</td><td>Yes, or pick a range on the calendar</td></tr>
+        <tr><th scope="row">Delete a trip</th><td class="gap">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Routes that delete themselves</th><td class="gap">No</td><td>Yes, after the time you choose</td></tr>
+        </tbody>
+      </table>
+      <div class="shot"><img loading="lazy" src="images/drive.webp" width="640" height="1389" alt="One drive on a map along a coast: 50.1 miles, 1 hour 15 minutes, 12.4 kWh, 248 Wh per mile, $1.86"></div>
+    </div>
+    <div class="topic">
+      <h3>Weather and alerts</h3>
+      <table>
+        <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Weather forecast for where your car is</th><td class="gap">On the car's screen, by the hour, with a paid plan</td><td>Yes, by the hour and for 10 days, with the next 5 hours on the widget</td></tr>
+        <tr><th scope="row">Weather on your drive dashboard</th><td class="gap">On the car's screen, with a paid plan</td><td>Yes, with official U.S. warnings</td></tr>
+        <tr><th scope="row">Official weather warnings for where your car is</th><td class="gap">Only for Powerwall homes. The car's screen flags severe weather at your destination</td><td>Yes, in the U.S.</td></tr>
+        <tr><th scope="row">Alert when someone is near</th><td class="gap">Alarm, break&#8209;in attempt or sudden jolt</td><td>Yes, with buttons to flash the lights and honk</td></tr>
+        </tbody>
+      </table>
+      <div class="shot"><img loading="lazy" src="images/weather-page.webp" width="800" height="1736" alt="Mochi's weather page for Cape Canaveral, Florida: 71 degrees and partly cloudy, high 75, low 59, then the next 24 hours with the chance of rain"></div>
+    </div>
+    <div class="topic">
+      <h3>Battery and upkeep</h3>
+      <table>
+        <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Battery health over time</th><td class="gap">Single checks, no history</td><td>Yes, compared with the first reading</td></tr>
+        <tr><th scope="row">Phantom drain</th><td class="gap">On the car's screen</td><td>Yes, on your iPhone</td></tr>
+        <tr><th scope="row">Maintenance reminders</th><td class="gap">Lists what's due</td><td>Yes, with countdowns and a widget</td></tr>
+        <tr><th scope="row">Maintenance history</th><td class="gap">Tesla visits and invoices. Your own entries are on the car's screen</td><td>Yes, your own log with undo</td></tr>
+        </tbody>
+      </table>
+      <div class="shot"><img loading="lazy" src="images/battery.webp" width="640" height="1387" alt="Battery screen: 99.5% compared with first reading, a line chart of battery capacity, and charge lost while parked"></div>
+    </div>
+    <div class="topic">
+      <h3>Watch and main screen</h3>
+      <table>
+        <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Last drive on your Apple Watch</th><td class="gap">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Sentry, Dog and Camp Mode buttons in the Watch app</th><td class="gap">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Arrange the main screen</th><td class="gap">Shortcut buttons only</td><td>Yes, favorites, buttons and sections</td></tr>
+        </tbody>
+      </table>
+      <div class="shot small"><img loading="lazy" src="images/watch-modes.webp" width="416" height="496" alt="Five round Watch buttons: charging, Sentry Mode, Dog Mode, Camp Mode and defrost"></div>
+    </div>
+    <div class="topic">
+      <h3>In both apps</h3>
+      <table>
+        <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Car widgets on your iPhone</th><td>Yes</td><td>Yes, with four pages, a parked car map, the weather and the buttons you choose</td></tr>
+        <tr><th scope="row">Control Center buttons</th><td>Yes</td><td>Yes, 15 to choose from</td></tr>
+        <tr><th scope="row">Live cameras</th><td>Yes, with a paid plan</td><td>Opens the Tesla app</td></tr>
+        <tr><th scope="row">Price</th><td>Free</td><td>Not set yet</td></tr>
+        </tbody>
+      </table>
+      <div class="same">
+        <h4>Yes in both apps</h4>
+        <ul>
+          <li>Lock, trunks and windows</li>
+          <li>Cabin temperature, heated and cooled seats, heated steering wheel</li>
+          <li>Dog, Camp and Valet Mode</li>
+          <li>Location, navigation and schedules</li>
+          <li>Install software updates</li>
+          <li>Apple Watch app and watch face battery</li>
+          <li>Charging history and cost</li>
+          <li>Savings compared with gas</li>
+          <li>Left unlocked alert</li>
+        </ul>
+      </div>
+    </div>
   </div>
-  <p class="note">Mochi isn't out yet, so its column shows what it's being built to do at launch. The other column was checked December 26, 2026, using the Tesla app's App Store listing, Tesla's support pages and published coverage. "No" means we found no sign of it in the app. Self&#8209;Driving, Safety Score and battery checks aren't available on every car. Features and prices change, so check with Tesla.</p>
+  <p class="note">As of Dec 30, 2026. Features and prices change, so check with Tesla.</p>
 </section>
 
 <section class="security" id="security">

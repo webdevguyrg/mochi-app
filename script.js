@@ -37,6 +37,43 @@ pages.forEach((page, i) => {
   });
 });
 
+// Shows one topic of the comparison at a time, with a tab for each.
+const topics = [...document.querySelectorAll('.topic')];
+const bar = document.createElement('div');
+bar.className = 'tabs';
+bar.setAttribute('role', 'tablist');
+bar.setAttribute('aria-label', 'Topics');
+const choose = chosen => topics.forEach((topic, i) => {
+  topic.hidden = i !== chosen;
+  bar.children[i].setAttribute('aria-selected', i === chosen);
+  bar.children[i].tabIndex = i === chosen ? 0 : -1;
+});
+topics.forEach((topic, i) => {
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.id = `topic-tab-${i}`;
+  tab.textContent = topic.querySelector('h3').textContent;
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', topic.id = `topic-${i}`);
+  topic.setAttribute('role', 'tabpanel');
+  topic.setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', () => {
+    choose(i);
+    bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.clientWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  bar.append(tab);
+});
+bar.addEventListener('keydown', event => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const next = bar.children[(topics.findIndex(topic => !topic.hidden) + step + topics.length) % topics.length];
+  next.click();
+  next.focus({ preventScroll: true });
+});
+choose(0);
+document.querySelector('.topics').prepend(bar);
+
 // Sends the launch form without leaving the page. Without this script, the browser sends it the usual way.
 const form = document.querySelector('.notify');
 form.addEventListener('submit', async event => {
