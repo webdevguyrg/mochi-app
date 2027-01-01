@@ -162,16 +162,106 @@ section { padding: clamp(80px, 11vw, 160px) var(--gutter); }
 .hero-devices .phone { --w: min(330px, 37vh); }
 .hero-devices .watch { --w: min(180px, 20vh); position: absolute; left: calc(var(--w) * -.72); bottom: 7%; }
 
+.live { overflow-x: clip; } /* The sky's glow is wider than a phone. */
 .live p, .live figcaption { color: var(--mist); }
 .live strong { color: var(--headlight); font-weight: 600; }
 .live-copy { max-width: 760px; margin: 0 auto; text-align: center; }
 .live-copy p { margin: 24px auto 0; text-wrap: balance; }
 .mark { width: 84px; margin: 0 auto 28px; filter: drop-shadow(0 0 7px var(--green)) drop-shadow(0 0 26px rgb(48 209 88 / .75)); }
-.dashboards { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(28px, 4vw, 64px); max-width: 1180px; margin: 72px auto 0; }
-.dashboards figure { margin: 0; }
-.dashboards .phone { --w: min(270px, 23vw); }
-.dashboards figcaption { margin-top: 28px; max-width: 52ch; }
-.dashboards figure:last-child figcaption { max-width: 270px; }
+/* The Horizon dashboard, drawn live by horizon.js over a still picture. Lengths on its screen are in the app's points: --pt is one of them. */
+.horizon { position: relative; isolation: isolate; max-width: 1040px; margin: 72px auto 0; --glow: #3f6f9f; }
+.horizon::before { content: ""; position: absolute; z-index: -1; inset: -12% -22% 12%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .55; pointer-events: none; }
+.sky-view { container-type: inline-size; position: relative; overflow: hidden; border-radius: 6.4% / 13.6%; }
+.phone .sky-view img { border-radius: 0; }
+.live-sky { --pt: calc(100cqw / 874); position: absolute; inset: 0; visibility: hidden; color: #fff; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.ready .live-sky { visibility: visible; }
+.live-sky > * { position: absolute; }
+.live-sky b { font-weight: 600; }
+.live-sky canvas { width: 100%; height: 100%; }
+.live-sky .now-weather { right: calc(159 * var(--pt)); top: calc(18 * var(--pt)); display: flex; align-items: center; gap: calc(10 * var(--pt)); font-size: calc(27 * var(--pt)); }
+.now-weather > svg { width: calc(36 * var(--pt)); height: calc(33 * var(--pt)); }
+.now-weather b { display: block; }
+.live-sky :is(.close, .list) { right: calc(62 * var(--pt)); top: calc(22 * var(--pt)); width: calc(32 * var(--pt)); }
+.live-sky .list { right: calc(109.5 * var(--pt)); }
+.live-sky .speed { left: calc(70 * var(--pt)); top: calc(42 * var(--pt)); font-size: calc(22 * var(--pt)); letter-spacing: 0; line-height: 1.1; }
+.speed b { display: inline-block; font-size: calc(158 * var(--pt)); letter-spacing: -.045em; line-height: .74; }
+.speed span { display: inline-block; margin-top: calc(13 * var(--pt)); }
+.speed i { font-style: normal; opacity: .86; }
+.live-sky .flag { left: 50%; bottom: 48.8%; translate: -50%; display: grid; justify-items: center; font-size: calc(22 * var(--pt)); }
+.flag span { display: flex; align-items: center; gap: calc(7 * var(--pt)); margin-bottom: calc(2 * var(--pt)); padding: calc(6 * var(--pt)) calc(13 * var(--pt)); border-radius: calc(20 * var(--pt)); background: rgb(0 0 0 / .5); }
+.flag svg { height: calc(18 * var(--pt)); }
+.flag::after { content: ""; width: calc(2 * var(--pt)); height: calc(24 * var(--pt)); margin-bottom: calc(4 * var(--pt)); background: linear-gradient(#fff, transparent); }
+.live-sky .charge { left: calc(70 * var(--pt)); bottom: calc(41 * var(--pt)); width: calc(195 * var(--pt)); font-size: calc(31 * var(--pt)); }
+.charge p { display: flex; align-items: center; gap: calc(9 * var(--pt)); color: #fff; }
+.charge svg { height: calc(21 * var(--pt)); }
+.charge i { position: relative; display: block; height: calc(18 * var(--pt)); margin-top: calc(13 * var(--pt)); border-radius: 99px; background: linear-gradient(90deg, #2ab34d, var(--green)) 0 / 54% 100% no-repeat, repeating-linear-gradient(125deg, rgb(48 209 88 / .8) 0 calc(3.5 * var(--pt)), rgb(48 209 88 / .28) 0 calc(7 * var(--pt))) 0 / 68% 100% no-repeat, rgb(255 255 255 / .2); }
+.charge i::after { content: ""; position: absolute; left: 54%; top: calc(-5 * var(--pt)); bottom: calc(-5 * var(--pt)); width: calc(3 * var(--pt)); translate: -50%; border-radius: 99px; background: #fff; }
+.live-sky .eta { right: calc(70 * var(--pt)); bottom: calc(40 * var(--pt)); display: grid; gap: calc(8 * var(--pt)); font-size: calc(30 * var(--pt)); text-align: right; }
+.eta small { font-size: calc(18 * var(--pt)); opacity: .9; }
+.live-sky .status { display: none; }
+.live-sky .pages-dots { left: 50%; bottom: calc(17 * var(--pt)); width: calc(6 * var(--pt)); height: calc(6 * var(--pt)); margin-left: calc(-17 * var(--pt)); border-radius: 50%; background: #fff; box-shadow: calc(-14 * var(--pt)) 0 rgb(255 255 255 / .35), calc(14 * var(--pt)) 0 rgb(255 255 255 / .35), calc(28 * var(--pt)) 0 rgb(255 255 255 / .35), calc(42 * var(--pt)) 0 rgb(255 255 255 / .35); }
+.live-sky::after { content: ""; position: absolute; left: 50%; bottom: calc(8 * var(--pt)); width: calc(234 * var(--pt)); height: calc(5 * var(--pt)); translate: -50%; border-radius: 99px; background: rgb(255 255 255 / .3); }
+.symbols { position: absolute; width: 0; height: 0; }
+
+/* Swipe the weather like a camera's modes, slide the time below it. */
+.sky-controls { visibility: hidden; margin-top: 28px; }
+.horizon:not(.ready) .try { visibility: hidden; }
+html:not(.js) :is(.sky-controls, .try), .still :is(.sky-controls, .try) { display: none; }
+.ready .sky-controls { visibility: visible; }
+.reel { position: relative; display: flex; min-width: 0; padding: 0; border: 0; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); }
+.reel::-webkit-scrollbar { display: none; }
+.reel legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reel::before, .reel::after { content: ""; flex: 0 0 50%; }
+.reel label { position: relative; flex: none; padding: 10px 15px; scroll-snap-align: center; color: var(--mist); font: 500 1.375rem/1.4 var(--display); white-space: nowrap; cursor: pointer; }
+.reel label:hover, .reel .now { color: var(--headlight); }
+.reel .now::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 6px; height: 2px; border-radius: 99px; background: var(--green); }
+.reel input { position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; }
+.reel label:has(:focus-visible) { outline: 3px solid var(--green); outline-offset: -3px; border-radius: 10px; }
+.hours { display: grid; grid-template-columns: 5.2em 1fr; align-items: center; max-width: 640px; margin: 10px auto 0; }
+.time { font-variant-numeric: tabular-nums; color: var(--headlight); font-weight: 600; white-space: nowrap; }
+.hours input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; --day: linear-gradient(90deg, #2b3a5c, #d9836a 6%, #6ea6d6 20%, #7fb4e2 45%, #6ea6d6 60%, #d9836a 71%, #6a4a72 77%, #26375c 88%); }
+.hours input::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--day); }
+.hours input::-moz-range-track { height: 6px; border-radius: 99px; background: var(--day); }
+.hours input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--headlight); box-shadow: 0 4px 14px rgb(5 14 25 / .6); }
+.hours input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--headlight); box-shadow: 0 4px 14px rgb(5 14 25 / .6); }
+.stops { grid-column: 2; position: relative; height: 44px; margin: -4px 15px 0; }
+.stops button { position: absolute; top: 0; left: var(--x); translate: -50%; min-width: 44px; height: 44px; padding: 0 5px; border: 0; background: none; color: var(--mist); font: inherit; font-size: 1rem; cursor: pointer; }
+.stops button:hover { color: var(--headlight); }
+.stops .sunrise { --x: 5.4%; }
+.stops .noon { --x: 40.7%; }
+.stops .sunset { --x: 72.1%; }
+.stops .night { --x: 92.9%; }
+.about { margin-top: 24px; text-align: center; }
+.about p { max-width: 54ch; margin: 12px auto 0; text-wrap: balance; }
+
+.looks { max-width: 1180px; margin: clamp(96px, 11vw, 160px) auto 0; text-align: center; }
+.looks h3, .looks > p { margin-inline: auto; }
+.looks h3 { color: var(--headlight); font-size: clamp(1.75rem, 3vw, 2.75rem); text-wrap: balance; }
+.looks > p { margin-top: 14px; }
+.looks figure { margin: 0; }
+.views { display: flex; width: fit-content; margin: 28px auto 0; padding: 5px; border: 0; border-radius: 99px; background: var(--panel); }
+.views legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.views label { position: relative; cursor: pointer; }
+.views input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.views span { display: block; padding: 10px clamp(18px, 4vw, 28px); border-radius: 99px; color: var(--mist); transition: background .3s, color .3s; }
+.views label:hover span { color: var(--headlight); }
+.views input:checked + span { background: var(--headlight); color: var(--ink); }
+.views input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+.look-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(24px, 3.4vw, 48px); margin-top: 48px; }
+.states { display: grid; }
+.states img { grid-area: 1 / 1; transition: opacity .35s, visibility .35s; }
+.looks:not(:has(#details:checked)) .states img + img, .looks:has(#details:checked) .states img:first-child { opacity: 0; visibility: hidden; }
+@supports not selector(:has(*)) { .views, .states img + img { display: none; } } /* An older browser shows the suggested ones. */
+.looks h4 { margin-top: 22px; color: var(--headlight); font: 500 1.5rem/1.2 var(--display); }
+.looks h4 + p { max-width: 46ch; margin: 8px auto 0; text-wrap: balance; }
+.looks .upright { margin-top: clamp(72px, 8vw, 112px); }
+.upright > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 40px); max-width: 1000px; margin-inline: auto; container-type: inline-size; }
+.upright .phone { --w: 22cqw; width: 100%; }
+.upright figcaption { max-width: 54ch; margin: 32px auto 0; text-wrap: balance; }
+.looks .pick { display: grid; grid-template-columns: auto minmax(0, 40ch); justify-content: center; align-items: center; gap: clamp(32px, 6vw, 88px); margin-top: clamp(72px, 8vw, 112px); text-align: left; }
+.pick .phone { --w: 270px; width: var(--w); }
+.looks .pick h4 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); text-wrap: balance; }
+.looks .pick h4 + p { margin: 14px 0 0; }
 .gps { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 64px auto 0; font-size: .9375rem; }
 .gps svg { flex: none; width: 28px; color: var(--green); }
 .gps span { max-width: 68ch; text-wrap: pretty; }
@@ -475,6 +565,30 @@ footer p { max-width: 90ch; }
   .scenic nav { flex: 1; min-width: 0; margin-left: 12px; padding: 0 45vw 0 112px; gap: 34px; font-size: 1rem; overflow: auto hidden; overscroll-behavior-x: contain; scroll-padding-inline: 40px; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 24px calc(100% - 32px), transparent); }
 }
 @media (max-width: 599px) {
+  .horizon .phone { --w: min(270px, 74vw); width: var(--w); margin-inline: auto; padding: calc(var(--w) * .032); border-radius: calc(var(--w) * .165); }
+  .horizon .phone::after { top: 3.1%; left: 50%; width: 29%; height: 4.1%; translate: -50%; }
+  .sky-view { border-radius: calc(var(--w) * .135); }
+  .live-sky { --pt: calc(100cqw / 402); }
+  .live-sky .status { display: flex; justify-content: space-between; align-items: center; left: calc(52 * var(--pt)); right: calc(32 * var(--pt)); top: calc(24 * var(--pt)); font-size: calc(17 * var(--pt)); }
+  .status svg { height: calc(13 * var(--pt)); }
+  .live-sky .now-weather { left: calc(28 * var(--pt)); right: auto; top: calc(74 * var(--pt)); }
+  .live-sky :is(.close, .list) { right: calc(22 * var(--pt)); top: calc(79 * var(--pt)); }
+  .live-sky .list { right: calc(69.5 * var(--pt)); }
+  .live-sky .speed { left: 0; right: 0; top: calc(153 * var(--pt)); font-size: calc(25 * var(--pt)); text-align: center; }
+  .speed b { font-size: calc(206 * var(--pt)); }
+  .speed span { margin-top: calc(15 * var(--pt)); }
+  .live-sky .flag { bottom: 46.4%; }
+  .flag::after { margin-bottom: calc(1 * var(--pt)); }
+  .live-sky .charge { left: calc(28 * var(--pt)); right: calc(28 * var(--pt)); bottom: calc(51.5 * var(--pt)); width: auto; font-size: calc(36 * var(--pt)); }
+  .charge p { gap: calc(10 * var(--pt)); }
+  .charge svg { height: calc(23.5 * var(--pt)); }
+  .charge i { height: calc(21.5 * var(--pt)); margin-top: calc(12 * var(--pt)); }
+  .live-sky .eta { right: calc(28 * var(--pt)); bottom: calc(84 * var(--pt)); gap: calc(6 * var(--pt)); font-size: calc(25.5 * var(--pt)); }
+  .eta small { font-size: calc(15.5 * var(--pt)); }
+  .live-sky .pages-dots { bottom: calc(28 * var(--pt)); }
+  .live-sky::after { width: calc(140 * var(--pt)); }
+  .hours { grid-template-columns: 1fr; justify-items: center; }
+  .stops { grid-column: 1; justify-self: stretch; }
   .scenic { --road: 22px; height: 86px; }
   .scenic .brand { height: 62px; }
   .scenic nav a { padding: 5px 0 27px; }
@@ -500,12 +614,14 @@ footer p { max-width: 90ch; }
   .hero-devices .phone { --w: 250px; }
   .hero-devices .watch { --w: 128px; left: -52px; bottom: 60px; }
   .car { display: none; }
-  .dashboards { grid-template-columns: 1fr; justify-items: center; }
+  .look-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; max-width: 620px; margin-inline: auto; }
+  .upright > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; max-width: 480px; }
+  .upright .phone { --w: 47cqw; }
+  .looks .pick { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .looks .pick h4 + p { margin-inline: auto; }
   .sources, .keeps { grid-template-columns: 1fr; gap: 40px; }
   .keeps h3 { margin-bottom: -24px; }
   .sources ul, .keeps ul { grid-area: auto; }
-  .dashboards .phone:not(.sideways) { --w: 250px; margin-inline: auto; }
-  .dashboards figcaption, .dashboards figure:last-child figcaption { margin-inline: auto; text-align: center; }
   .storm .glance, .storm .on-widget, .storm .half { grid-column: 1 / -1; }
   .notes { grid-template-columns: 1fr; }
   .slides { gap: calc(36 * var(--pt)); } /* The next page peeks out beside the iPhone. */

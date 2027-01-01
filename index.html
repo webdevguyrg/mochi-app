@@ -17,14 +17,15 @@
 <meta property="og:image" content="https://mochidriver.com/images/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mochi Driver on an iPhone and Apple Watch, in front of hills at night">
+<meta property="og:image:alt" content="Mochi Driver's Horizon dashboard on an iPhone, in front of hills at night">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=06e16fc7">
+<link rel="stylesheet" href="style.css?v=75d6a167">
 <script src="script.js?v=3de0f049" defer></script>
 <script src="header.js?v=864d0506" defer></script>
+<script src="horizon.js?v=8a8af31a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,16 +139,125 @@
     <img class="mark" src="images/mark.svg" alt="" width="764" height="560">
     <h2>A live dashboard for every drive</h2>
     <p>The Mochi icon at the top of the app glows green when you shift out of Park. One tap opens your dashboard any time, upright or sideways, with your speed in digits you can read at a glance. The glow and live figures need trip recording on. Your speed also needs your iPhone's precise location.</p>
-    <p>The sky sits above your speed, and official U.S. warnings go on top, unless you turn them off.</p>
+    <p>Choose one of four looks. They all show the weather. Official U.S. warnings appear at the top when there are any, unless you turn them off.</p>
   </div>
-  <div class="dashboards">
-    <figure>
-      <div class="phone sideways"><img loading="lazy" src="images/dashboard-pro.webp" width="1400" height="645" alt="Pro dashboard, sideways: Partly Cloudy above 72 mph, 68% battery, 71 degrees outside, tire pressures, 11.6 miles in 18 minutes, 253 Wh per mile, an estimated $0.44 of electricity against $1.19 of gas, and arrival at 11:52 AM with 54%"></div>
-      <figcaption><strong>Pro</strong> adds tires, battery temperature, efficiency, and your estimated cost next to a gas car's. Turn each item on or off.</figcaption>
+  <div class="horizon" data-car="images/horizon-car.webp" data-alt="Horizon dashboard: 72 mph above an open road, a car seen from behind, a flag 42 miles ahead and 68% battery. The sky changes with the weather and time you choose below">
+    <div class="phone sideways">
+      <div class="sky-view">
+        <picture><source media="(max-width: 599px)" srcset="images/dash-horizon-up.webp" width="640" height="1391"><img loading="lazy" src="images/dash-horizon-main.webp" width="1400" height="644" alt="Horizon dashboard on a partly cloudy afternoon: 72 mph above an open road, a car seen from behind, and a flag 42 miles ahead where the road meets the sky. 68% battery, arrival at 3:33 PM with 54% left"></picture>
+        <div class="live-sky" aria-hidden="true">
+          <canvas></canvas>
+          <div class="now-weather" data-z><svg><use data-icon href="#sky-partly"/></svg><div><b><span data-temp>66°</span></b></div></div>
+          <svg class="list" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#46464e" fill-opacity=".62"/><path d="M9.4 11.7h7.3m3.9 0h2M9.4 16h1.9m3.9 0h7.4M9.4 20.4h7.3m3.9 0h2" stroke="#ebebf5" stroke-width="1.7" stroke-linecap="round"/><g fill="none" stroke="#ebebf5" stroke-width="1.1"><circle cx="18.7" cy="11.7" r="1.5"/><circle cx="13.3" cy="16" r="1.5"/><circle cx="18.7" cy="20.4" r="1.5"/></g></svg>
+          <svg class="close" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#46464e" fill-opacity=".62"/><path d="M11.2 11.2l9.6 9.6M20.8 11.2l-9.6 9.6" stroke="#ebebf5" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div class="speed"><b data-z>72</b><br><span data-z>mph <i data-heading>SW</i></span></div>
+          <div class="flag"><span><svg viewBox="0 0 16 20"><path d="M2 1.5v17" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M4 2h11l-3 4 3 4H4z" fill="#fff"/></svg>42.0 mi</span></div>
+          <div class="charge" data-z><p><svg viewBox="0 0 12 20"><path fill="#30d158" d="M8 0L0 11.2h5L3.6 20 12 8H6.8z"/></svg>68%</p><i></i></div>
+          <div class="eta" data-z><b data-arrival>3:20 PM</b><small>with 54% left</small></div>
+          <div class="status"><b data-clock>2:45</b><svg viewBox="0 0 51.4 13"><g fill="#fff"><rect y="8" width="3.4" height="5" rx="1"/><rect x="5" y="5.6" width="3.4" height="7.4" rx="1"/><rect x="10" y="3" width="3.4" height="10" rx="1"/><rect x="15" width="3.4" height="13" rx="1"/><rect x="26.4" y="2" width="20" height="9" rx="2.4"/></g><rect x="24.9" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" opacity=".45"/></svg></div>
+          <div class="pages-dots"></div>
+        </div>
+      </div>
+    </div>
+    <svg class="symbols" aria-hidden="true">
+        <symbol id="sky-clear" viewBox="0 -2 36 34"><circle cx="18" cy="15" r="8" fill="#ffd60a"/><g transform="translate(-6.3 -5.25) scale(1.35)"><path d="M18 6.2v-2.2" transform="rotate(0 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(45 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(90 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(135 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(180 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(225 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(270 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M18 6.2v-2.2" transform="rotate(315 18 15)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/></g></symbol>
+        <symbol id="sky-moon" viewBox="0 -2 36 34"><path d="M24 4a12 12 0 1 0 8 17A10.5 10.5 0 0 1 24 4z" fill="#dfe8ff"/></symbol>
+        <symbol id="sky-partly" viewBox="0 -2 36 34"><circle cx="27" cy="11" r="6" fill="#ffd60a"/><path d="M27 2.2v-2.2" transform="rotate(0 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(45 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(90 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(135 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(180 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(225 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(270 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path d="M27 2.2v-2.2" transform="rotate(315 27 11)" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/><path transform="translate(0 3)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/></symbol>
+        <symbol id="sky-cloudy" viewBox="0 -2 36 34"><path transform="translate(0 1)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/></symbol>
+        <symbol id="sky-rain" viewBox="0 -2 36 34"><path transform="translate(0 -3)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/><path d="M11 26l-2 5M18 26l-2 5M25 26l-2 5" stroke="#64b5ff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="sky-storm" viewBox="0 -2 36 34"><path transform="translate(0 -3)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/><path d="M19.5 20l-5 6.5h3.4L16 32l6-7h-3.5l2.4-5z" fill="#ffd60a"/></symbol>
+        <symbol id="sky-moon-cloud" viewBox="0 -2 36 34"><path transform="translate(13 -3) scale(.66)" d="M24 4a12 12 0 1 0 8 17A10.5 10.5 0 0 1 24 4z" fill="#dfe8ff"/><path transform="translate(0 3)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/></symbol>
+        <symbol id="sky-snow" viewBox="0 -2 36 34"><path transform="translate(0 -3)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/><circle cx="11" cy="28" r="1.7" fill="#cfe6ff"/><circle cx="18" cy="28" r="1.7" fill="#cfe6ff"/><circle cx="25" cy="28" r="1.7" fill="#cfe6ff"/></symbol>
+        <symbol id="sky-fog" viewBox="0 -2 36 34"><path transform="translate(0 -4)" fill="#fff" d="M10 26a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26.6 11 7.6 7.6 0 0 1 27 26z"/><path d="M8 27h20M11 31h14" stroke="#cfd6de" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    </svg>
+    <div class="sky-controls">
+      <fieldset class="reel">
+        <legend>Weather</legend>
+        <label data-icon="clear"><input type="radio" name="weather" value="clear"><span>Clear</span></label>
+        <label data-icon="clear"><input type="radio" name="weather" value="mostlyClear"><span>Mostly clear</span></label>
+        <label data-icon="partly"><input type="radio" name="weather" value="partlyCloudy" checked><span>Partly cloudy</span></label>
+        <label data-icon="cloudy"><input type="radio" name="weather" value="mostlyCloudy"><span>Mostly cloudy</span></label>
+        <label data-icon="cloudy"><input type="radio" name="weather" value="cloudy"><span>Cloudy</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="drizzle"><span>Drizzle</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="rain"><span>Rain</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="heavyRain"><span>Heavy rain</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="sunShowers"><span>Sun showers</span></label>
+        <label data-icon="storm"><input type="radio" name="weather" value="isolatedThunderstorms"><span>Isolated storms</span></label>
+        <label data-icon="storm"><input type="radio" name="weather" value="scatteredThunderstorms"><span>Scattered storms</span></label>
+        <label data-icon="storm"><input type="radio" name="weather" value="thunderstorms"><span>Thunderstorms</span></label>
+        <label data-icon="storm"><input type="radio" name="weather" value="strongStorms"><span>Strong storms</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="tropicalStorm"><span>Tropical storm</span></label>
+        <label data-icon="rain"><input type="radio" name="weather" value="hurricane"><span>Hurricane</span></label>
+        <label data-icon="snow"><input type="radio" name="weather" value="hail"><span>Hail</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="sleet"><span>Sleet</span></label>
+        <label data-icon="rain" data-temp="29"><input type="radio" name="weather" value="freezingRain"><span>Freezing rain</span></label>
+        <label data-icon="rain" data-temp="29"><input type="radio" name="weather" value="freezingDrizzle"><span>Freezing drizzle</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="wintryMix"><span>Wintry mix</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="flurries"><span>Flurries</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="sunFlurries"><span>Sun flurries</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="snow"><span>Snow</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="heavySnow"><span>Heavy snow</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="blowingSnow"><span>Blowing snow</span></label>
+        <label data-icon="snow" data-temp="29"><input type="radio" name="weather" value="blizzard"><span>Blizzard</span></label>
+        <label data-icon="fog"><input type="radio" name="weather" value="foggy"><span>Fog</span></label>
+        <label data-icon="fog"><input type="radio" name="weather" value="haze"><span>Haze</span></label>
+        <label data-icon="fog"><input type="radio" name="weather" value="smoky"><span>Smoke</span></label>
+        <label data-icon="fog"><input type="radio" name="weather" value="blowingDust"><span>Blowing dust</span></label>
+        <label data-icon="clear"><input type="radio" name="weather" value="breezy"><span>Breezy</span></label>
+        <label data-icon="clear"><input type="radio" name="weather" value="windy"><span>Windy</span></label>
+        <label data-icon="clear" data-temp="104"><input type="radio" name="weather" value="hot"><span>Hot</span></label>
+        <label data-icon="clear" data-temp="29"><input type="radio" name="weather" value="frigid"><span>Frigid</span></label>
+      </fieldset>
+      <div class="hours">
+        <span class="time" aria-hidden="true">2:45 PM</span>
+        <input type="range" min="6.5" max="20.5" step="any" value="14.75" aria-label="Time of day" aria-valuetext="2:45 PM">
+        <div class="stops"><button type="button" value="7.25" class="sunrise">Sunrise</button><button type="button" value="12.2" class="noon">Noon</button><button type="button" value="16.6" class="sunset">Sunset</button><button type="button" value="19.5" class="night">Night</button></div>
+      </div>
+    </div>
+    <div class="about">
+      <h3>Horizon</h3>
+      <p>The sky follows the real weather and time of day, with the sun and moon where they really are. It has a look for all 34 conditions Apple Weather reports, from clear to blizzard. The flag on the horizon is your destination.</p>
+      <p class="try">This is an interactive preview. Choose the weather and slide the time.</p>
+    </div>
+  </div>
+  <div class="looks">
+    <h3>Four looks, one swipe apart</h3>
+    <p>On your iPhone, swipe left or right to change the look. Keep it simple, or add more details.</p>
+    <fieldset class="views">
+      <legend>What all four dashboards show</legend>
+      <label><input type="radio" name="view" checked><span>Suggested</span></label>
+      <label><input type="radio" name="view" id="details"><span>More details</span></label>
+    </fieldset>
+    <div class="look-grid">
+      <figure>
+        <div class="phone sideways"><div class="states"><img loading="lazy" src="images/dash-simple-main.webp" width="1400" height="644" alt="Simple dashboard: 72 mph in very large white digits on black, the weather above, and 68% battery and the arrival time below"><img loading="lazy" src="images/dash-simple-all.webp" width="1400" height="644" alt="Simple dashboard, more details: speed and battery beside arrival, distance, time, energy, efficiency, estimated costs, temperatures and tire pressures"></div></div>
+        <figcaption><h4>Simple</h4><p>Your speed fills the screen. Mochi starts with this one until you swipe to another.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone sideways"><div class="states"><img loading="lazy" src="images/dash-horizon-main.webp" width="1400" height="644" alt="Horizon dashboard: 72 mph over an open road under a partly cloudy sky, a car seen from behind, a flag 41.8 miles ahead, and 68% battery"><img loading="lazy" src="images/dash-horizon-all.webp" width="1400" height="644" alt="Horizon dashboard, more details: a card with arrival, distance, time, energy, efficiency, estimated costs, temperatures and tire pressures beside the car on the road"></div></div>
+        <figcaption><h4>Horizon</h4><p>Your car under the real sky, with your destination on the horizon.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone sideways"><div class="states"><img loading="lazy" src="images/dash-halo-main.webp" width="1400" height="644" alt="Halo dashboard: 72 mph inside a green battery ring and a blue trip ring, with 68% battery below the speed and the arrival time beside the rings"><img loading="lazy" src="images/dash-halo-all.webp" width="1400" height="644" alt="Halo dashboard, more details: the two rings beside a card with arrival, distance, time, energy, efficiency, estimated costs, temperatures and tire pressures"></div></div>
+        <figcaption><h4>Halo</h4><p>Two rings around your speed. Green is your battery, blue is how far along the trip you are.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone sideways"><div class="states"><img loading="lazy" src="images/dash-xray-main.webp" width="1400" height="644" alt="X-ray dashboard: 72 mph beside a see-through car with its battery cells lit green for 68% and one tire lit yellow at 39 psi"><img loading="lazy" src="images/dash-xray-all.webp" width="1400" height="644" alt="X-ray dashboard, more details: the see-through car with its tire pressures beside a card with arrival, distance, time, energy, efficiency, estimated costs and temperatures"></div></div>
+        <figcaption><h4>X-ray</h4><p>Your car in glass. The battery has 100 cells, one for each percent, and a tire that needs air lights up.</p></figcaption>
+      </figure>
+    </div>
+    <figure class="upright">
+      <div>
+        <div class="phone"><img loading="lazy" src="images/dash-simple-up.webp" width="640" height="1391" alt="Simple dashboard, upright: the weather, 72 mph in very large digits, 68% battery and the arrival time with 41.8 miles to go"></div>
+        <div class="phone"><img loading="lazy" src="images/dash-horizon-up.webp" width="640" height="1391" alt="Horizon dashboard, upright: 72 mph in the sky above a car on an open road, with 68% battery and the arrival time below"></div>
+        <div class="phone"><img loading="lazy" src="images/dash-halo-up.webp" width="640" height="1391" alt="Halo dashboard, upright: 72 mph and 68% battery inside the two rings, above the arrival time"></div>
+        <div class="phone"><img loading="lazy" src="images/dash-xray-up.webp" width="640" height="1391" alt="X-ray dashboard, upright: 72 mph above a see-through car from above, its battery cells lit green and one tire lit yellow"></div>
+      </div>
+      <figcaption>Every look also works upright. Arrival shows while your car navigates, and estimated costs need a price.</figcaption>
     </figure>
-    <figure>
-      <div class="phone"><img loading="lazy" src="images/dashboard-simple.webp" width="640" height="1389" alt="Simple dashboard, upright: 71 degrees and Partly Cloudy above 72 mph in very large digits, 68% battery, 11.5 miles this drive, and arrival at 11:52 AM with 54%"></div>
-      <figcaption><strong>Simple</strong> lets your speed fill the screen.</figcaption>
+    <figure class="pick">
+      <div class="phone"><img loading="lazy" src="images/dash-list.webp" width="640" height="1391" alt="The list for Horizon, open over the dashboard: switches for battery, arrival and direction are on, and tire pressure, distance, time, average speed and energy used are off"></div>
+      <figcaption><h4>You choose what each look shows</h4><p>The button next to the X opens the list. Each look keeps its own choices, except for weather and warnings, which go for all four. A low tire always shows. Mochi opens with the look you used last.</p></figcaption>
     </figure>
   </div>
   <p class="gps"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M240,116H219.22A92.21,92.21,0,0,0,140,36.78V16a12,12,0,0,0-24,0V36.78A92.21,92.21,0,0,0,36.78,116H16a12,12,0,0,0,0,24H36.78A92.21,92.21,0,0,0,116,219.22V240a12,12,0,0,0,24,0V219.22A92.21,92.21,0,0,0,219.22,140H240a12,12,0,0,0,0-24ZM128,196a68,68,0,1,1,68-68A68.07,68.07,0,0,1,128,196Zm0-112a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z"/></svg><span>Your speed comes live from your iPhone's GPS, so it's as good as the signal around you. Tunnels and tall buildings can interrupt it. Your car's own speedometer is always the one to go by.</span></p>
@@ -338,7 +448,7 @@
       <figcaption><strong>Two switches.</strong> Warnings are for danger now or very soon. Watches are for danger that may come later.</figcaption>
     </figure>
   </div>
-  <p class="note">The forecast comes from Apple Weather. Your iPhone sends Apple your car's last known place, rounded to about a mile. Warnings are for the United States only. The Weather Service gets your car's last known place, rounded to about a mile, without your name or car. While your car is navigating, both can also get places along your route, rounded the same way. Keep your iPhone's own emergency alerts on too. More in the <a href="privacy/">privacy policy</a>.</p>
+  <p class="note">The forecast comes from Apple Weather (<a href="https://developer.apple.com/weatherkit/data-source-attribution/">data sources</a>). Your iPhone sends Apple your car's last known place, rounded to about a mile. Warnings are for the United States only. The Weather Service gets your car's last known place, rounded to about a mile, without your name or car. While your car is navigating, both can also get places along your route, rounded the same way. Keep your iPhone's own emergency alerts on too. More in the <a href="privacy/">privacy policy</a>.</p>
 </section>
 
 <section class="service">
@@ -419,7 +529,7 @@
         <div><dt>Lights and horn</dt><dd>Find your car in a full parking lot.</dd></div>
         <div><dt>Valet Mode</dt><dd>Pick a four-digit PIN each time.</dd></div>
         <div><dt>Your own main screen</dt><dd>Favorite buttons on top, and sections you can show, hide and drag.</dd></div>
-        <div><dt>Light or dark</dt><dd>Choose Light, Dark or Auto, which follows your iPhone. The drive dashboard is always dark.</dd></div>
+        <div><dt>Light or dark</dt><dd>Choose Light, Dark or Auto, which follows your iPhone. The drive dashboard keeps its own colors.</dd></div>
         <div><dt>Car name</dt><dd>Rename your car from the app.</dd></div>
         <div><dt>Address and map</dt><dd>See where your car is, and open it in Maps.</dd></div>
         <div><dt>Send a place to the car</dt><dd>Search on your iPhone and send it to the car's map.</dd></div>
@@ -446,7 +556,7 @@
       <summary>Drives and costs</summary>
       <dl>
         <div><dt>Drive log</dt><dd>Route, distance, time, energy, efficiency and estimated cost for each trip.</dd></div>
-        <div><dt>Drive dashboard</dt><dd>Live speed, battery, distance, estimated cost and the weather, in a Simple or Pro view.</dd></div>
+        <div><dt>Drive dashboard</dt><dd>Live speed, battery, distance, estimated cost and the weather. Four looks, one swipe apart: Simple, Horizon, Halo and X-ray. You choose what each one shows.</dd></div>
         <div><dt>Charging history</dt><dd>Where, when, how much and the estimated cost. If your car didn't measure a charge, Mochi says so instead of guessing.</dd></div>
         <div><dt>Recording switch</dt><dd>Stop your car from sending its trips whenever you like.</dd></div>
         <div><dt>Find and delete trips</dt><dd>Search by place or date, or pick a day or a range on the calendar.</dd></div>
@@ -496,7 +606,7 @@
       <table>
         <thead><tr><td></td><th scope="col">Your car's own app</th><th scope="col">Mochi</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Live drive dashboard</th><td class="gap">Speed, destination, arrival time and Self&#8209;Driving status</td><td>Yes, full screen, and you choose what it shows</td></tr>
+        <tr><th scope="row">Live drive dashboard</th><td class="gap">Speed, destination, arrival time and Self&#8209;Driving status</td><td>Yes, full screen, with four looks, and you choose what it shows</td></tr>
         <tr><th scope="row">Drive log with maps</th><td class="gap">No maps. Self&#8209;Driving miles by month, and trip times with Safety Score</td><td>Yes, with time, distance and estimated cost</td></tr>
         <tr><th scope="row">Find a drive by place or date</th><td class="gap">Only by day, with Safety Score</td><td>Yes, or pick a range on the calendar</td></tr>
         <tr><th scope="row">Delete a trip</th><td class="gap">No</td><td>Yes</td></tr>
@@ -706,7 +816,7 @@
 </main>
 
 <footer>
-  <p>Mochi Driver is an independent app. It isn't affiliated with or endorsed by Tesla, Inc. Tesla and Model Y are trademarks of Tesla, Inc. Apple Watch and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  <p>Mochi Driver is an independent app. It isn't affiliated with or endorsed by Tesla, Inc. Tesla and Model Y are trademarks of Tesla, Inc. Apple Watch, iPhone and Apple Weather are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
   <p>Support: <a href="mailto:support@mochidriver.com">support@mochidriver.com</a></p>
 </footer>
 </body>
