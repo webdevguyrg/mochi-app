@@ -488,7 +488,7 @@ footer p { max-width: 90ch; }
 }
 
 @media (max-width: 1239px) {
-  .topic { grid-template-columns: 1fr; }
+  .topic { grid-template-columns: minmax(0, 1fr); }
   .shot { display: none; }
 }
 
@@ -515,7 +515,7 @@ footer p { max-width: 90ch; }
   .outlook .phone { --w: 76cqw; height: 95cqw; margin-top: 0; overflow: clip; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; }
   .outlook .frame > img { width: 76cqw; border-radius: 6cqw; }
   .weather h3 { margin-top: 64px; }
-  .storm { grid-template-columns: 1fr; gap: 40px; }
+  .storm { grid-template-columns: minmax(0, 1fr); gap: 40px; } /* 1fr alone keeps the sideways width when an iPhone turns. */
   .storm .frame { max-width: 420px; }
   .storm .frame { aspect-ratio: 1; }
   .storm .on-widget .frame { padding: 9% 7%; }
@@ -527,7 +527,7 @@ footer p { max-width: 90ch; }
   .storm .advice .phone { --w: 64cqw; margin-top: 6cqw; }
   .progress .frame { grid-template-columns: 1fr; gap: 6cqw; padding: 7%; }
   .progress img { border-radius: 6cqw; }
-  .update-news { grid-template-columns: 1fr; gap: 40px; }
+  .update-news { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .alerts-shot { flex: none; aspect-ratio: 1; }
   .update-news figure:first-child { grid-row: auto; }
   .update-news .on-widget .frame { padding: 9% 7%; }
@@ -543,7 +543,7 @@ footer p { max-width: 90ch; }
   .tile.night { padding: 32px; }
   .tile.night p { max-width: 40ch; }
   .tile-alert { position: static; display: block; translate: none; width: min(100%, 260px); margin: 28px auto 0; }
-  .js .topics { grid-template-columns: 1fr; margin-top: 32px; }
+  .js .topics { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
   .tabs { flex-direction: row; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .tabs button { flex: none; gap: 8px; padding: 11px 18px 11px 15px; border-radius: 99px; background: var(--panel); font-size: 1.125rem; }
   .topic { padding: 16px 20px; border-radius: 22px; }
