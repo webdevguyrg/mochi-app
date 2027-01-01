@@ -93,3 +93,6 @@ form.addEventListener('submit', async event => {
   }
   button.disabled = false;
 });
+
+// When an iPhone turns, Safari stops between two of the widget's pages. So a new width starts over with the first one.
+new ResizeObserver(() => slides.scrollTo({ left: 0, behavior: 'instant' })).observe(slides, { box: 'border-box' });
