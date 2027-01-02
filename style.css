@@ -217,8 +217,14 @@ html:not(.js) :is(.sky-controls, .try), .still :is(.sky-controls, .try) { displa
 .reel .now::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 6px; height: 2px; border-radius: 99px; background: var(--green); }
 .reel input { position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; }
 .reel label:has(:focus-visible) { outline: 3px solid var(--green); outline-offset: -3px; border-radius: 10px; }
-.hours { display: grid; grid-template-columns: 5.2em 1fr; align-items: center; max-width: 640px; margin: 10px auto 0; }
-.time { font-variant-numeric: tabular-nums; color: var(--headlight); font-weight: 600; white-space: nowrap; }
+.hours { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; max-width: 640px; margin: 10px auto 0; }
+.playback { display: flex; align-items: center; gap: 12px; }
+.play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--panel); color: var(--headlight); cursor: pointer; transition: color .2s; }
+.play:hover { color: var(--green); }
+.play:active { scale: .96; }
+.play svg { width: 20px; }
+.play:not(.playing) .to-pause, .playing .to-play { display: none; }
+.time { min-width: 4.6em; font-variant-numeric: tabular-nums; color: var(--headlight); font-weight: 600; white-space: nowrap; }
 .hours input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; --day: linear-gradient(90deg, #2b3a5c, #d9836a 6%, #6ea6d6 20%, #7fb4e2 45%, #6ea6d6 60%, #d9836a 71%, #6a4a72 77%, #26375c 88%); }
 .hours input::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--day); }
 .hours input::-moz-range-track { height: 6px; border-radius: 99px; background: var(--day); }

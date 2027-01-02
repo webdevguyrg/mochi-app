@@ -35,7 +35,7 @@ const blend = (a, b, t) => {
 
 // A made-up drive near Denver on December 15, 2026, every half hour from 6:30 AM.
 // Sun: direction, height. Moon: direction, height, lit part, tilt of the bright side.
-const FIRST = 6.5;
+const FIRST = 6.5, LAST = 20.5;
 const DAY = [
   [113.4, -8.4, 43.7, -52.1, 0.34, 79],
   [117.9, -3.2, 52.6, -47.9, 0.34, 73],
@@ -259,7 +259,7 @@ const prepare = async () => {
   };
 };
 
-let draw, frame, sharpen, moving, layout, last = 0, coarse = 1;
+let draw, frame, sharpen, moving, layout, playing = false, last = 0, coarse = 1;
 const measure = () => {
   const box = screen.getBoundingClientRect(), wide = box.width > box.height;
   const width = wide ? 874 : 402, height = wide ? 402 : 874, points = width / box.width;
@@ -289,7 +289,7 @@ const paint = sharp => {
   const hour = Number(hours.value), p = position(), i = Math.min(choices.length - 2, Math.floor(p)), nearest = Math.round(p);
   const values = look(hour, blend(WEATHER[choices[i].value], WEATHER[choices[i + 1].value], p - i), layout);
   const css = 1 / layout.points;
-  draw(values, layout.zones, sharp ? css * Math.min(2, devicePixelRatio) : css * coarse);
+  draw(values, layout.zones, css * (sharp ? Math.min(2, devicePixelRatio) : playing ? Math.min(1.5, devicePixelRatio) * coarse : coarse));
 
   const label = choices[nearest].parentNode, { icon, temp = 66 } = label.dataset;
   put('temp', `${temp}°`);
@@ -298,18 +298,18 @@ const paint = sharp => {
   put('clock', clock(hour)[0]);
   put('arrival', clock(hour + 35 / 60).join(' '));
   choices.forEach((choice, j) => choice.parentNode.classList.toggle('now', j === nearest));
-  hours.setAttribute('aria-valuetext', clock(hour).join(' '));
-  root.querySelector('.time').textContent = clock(hour).join(' ');
+  const time = root.querySelector('.time'), now = clock(hour).join(' ');
+  if (time.textContent !== now) { time.textContent = now; hours.setAttribute('aria-valuetext', now); }
   root.style.setProperty('--glow', `rgb(${mix(values.colors[1], values.colors[2], .35).map(v => Math.round(v * 255)).join(' ')})`);
 };
-// Draws at most once per frame: a bit coarser while the sky moves, sharp as soon as it rests.
+// Draws at most once per frame: a bit coarser while the sky moves, more so on a slow device, and sharp as soon as it rests.
 const refresh = () => {
   clearTimeout(sharpen);
   sharpen = setTimeout(() => { last = 0; paint(true); }, 140);
   frame ??= requestAnimationFrame(now => {
     frame = null;
     const gap = now - last;
-    if (gap < 140) coarse = clamp(coarse * (gap > 40 ? .85 : 1.02), .6, 1);
+    if (gap < 140) coarse = clamp(coarse * (gap > 40 ? .85 : playing ? 1.001 : 1.02), .6, 1);
     last = now;
     paint(false);
   });
@@ -357,20 +357,63 @@ const start = async () => {
     }, 160);
   }, { passive: true });
   reel.addEventListener('change', event => center(event.target, calm.matches ? 'instant' : 'smooth'));
-  hours.addEventListener('input', () => { cancelAnimationFrame(moving); refresh(); });
-  let before;
-  hours.addEventListener('pointerdown', () => { before = hours.value; });
-  hours.addEventListener('pointercancel', () => { hours.value = before; refresh(); });
-  stops.forEach(stop => stop.addEventListener('click', () => { once.disconnect(); glideTo(Number(stop.value), 1600); }));
-  for (const type of ['pointerdown', 'keydown']) root.addEventListener(type, () => { once.disconnect(); cancelAnimationFrame(moving); });
 
-  // The sun sets once, when the road comes into view, to show that the sky can move.
-  const once = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    once.disconnect();
-    if (!calm.matches) glideTo(16.6, 3200);
-  }, { threshold: .7 });
-  once.observe(screen);
+  // The day plays in a loop while the road is in view, until someone pauses it or picks a moment.
+  const play = root.querySelector('.play'), HOURS_PER_MS = (LAST - FIRST) / 28000;
+  let inView = false, held = false, resume, then, night;
+  const fade = (from, to) => canvas.animate({ filter: [`brightness(${from})`, `brightness(${to})`] }, { duration: 450, fill: to ? 'none' : 'forwards' });
+  const advance = now => {
+    const hour = Number(hours.value) + clamp(now - then, 0, 100) * HOURS_PER_MS;
+    then = now;
+    if (hour >= LAST) { hours.value = LAST; return startOver(); }
+    hours.value = hour;
+    refresh();
+    moving = requestAnimationFrame(advance);
+  };
+  const roll = () => {
+    clearTimeout(resume);
+    resume = null;
+    if (!playing || night) return; // A glide to a chosen time runs on, and a fade goes on by itself.
+    cancelAnimationFrame(moving);
+    if (!inView || held) return;
+    last = 0; // The pauses in a slow drag say nothing about how fast the device is.
+    coarse = 1;
+    then = performance.now();
+    moving = requestAnimationFrame(advance);
+  };
+  // Night fades out and the next morning fades in, so the sky never jumps.
+  const startOver = () => {
+    night = fade(1, 0);
+    night.onfinish = () => {
+      if (playing && Number(hours.value) === LAST) { hours.value = FIRST; refresh(); } // Unless a time was picked meanwhile.
+      fade(0, 1);
+      night.cancel();
+      night = null;
+      roll();
+    };
+  };
+  const setPlaying = on => {
+    playing = on;
+    cancelAnimationFrame(moving);
+    play.classList.toggle('playing', on);
+    play.setAttribute('aria-label', on ? 'Pause the day' : 'Play the day');
+    roll();
+  };
+  const carryOn = () => { clearTimeout(resume); resume = setTimeout(roll, 600); };
+  play.addEventListener('click', () => setPlaying(!playing));
+  stops.forEach(stop => stop.addEventListener('click', () => { setPlaying(false); glideTo(Number(stop.value), 1600); }));
+
+  // While the slider is dragged the day waits, then goes on from there. The keyboard and screen readers pick an exact time, so they pause it.
+  let before;
+  hours.addEventListener('pointerdown', () => { before = hours.value; held = true; cancelAnimationFrame(moving); roll(); });
+  hours.addEventListener('pointercancel', () => { hours.value = before; refresh(); });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (held) { held = false; carryOn(); } });
+  hours.addEventListener('input', () => { cancelAnimationFrame(moving); refresh(); if (!held && !resume) setPlaying(false); });
+  hours.addEventListener('keydown', event => { if (/^(Arrow|Page|Home|End)/.test(event.key)) setPlaying(false); });
+  hours.addEventListener('focus', () => { if (hours.matches(':focus-visible')) setPlaying(false); });
+
+  new IntersectionObserver(entries => { inView = entries.at(-1).isIntersecting; roll(); }, { threshold: .3 }).observe(screen);
+  setPlaying(!calm.matches);
 };
 // Nothing is loaded or drawn until the dashboard is near.
 const near = new IntersectionObserver(([entry]) => {

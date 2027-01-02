@@ -22,10 +22,10 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=75d6a167">
+<link rel="stylesheet" href="style.css?v=ed80daf7">
 <script src="script.js?v=3de0f049" defer></script>
 <script src="header.js?v=864d0506" defer></script>
-<script src="horizon.js?v=8a8af31a" defer></script>
+<script src="horizon.js?v=adbb81e2" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,7 +209,10 @@
         <label data-icon="clear" data-temp="29"><input type="radio" name="weather" value="frigid"><span>Frigid</span></label>
       </fieldset>
       <div class="hours">
-        <span class="time" aria-hidden="true">2:45 PM</span>
+        <div class="playback">
+          <button type="button" class="play" aria-label="Play the day"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path class="to-play" d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/><path class="to-pause" d="M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z"/></svg></button>
+          <span class="time" aria-hidden="true">2:45 PM</span>
+        </div>
         <input type="range" min="6.5" max="20.5" step="any" value="14.75" aria-label="Time of day" aria-valuetext="2:45 PM">
         <div class="stops"><button type="button" value="7.25" class="sunrise">Sunrise</button><button type="button" value="12.2" class="noon">Noon</button><button type="button" value="16.6" class="sunset">Sunset</button><button type="button" value="19.5" class="night">Night</button></div>
       </div>
@@ -217,7 +220,7 @@
     <div class="about">
       <h3>Horizon</h3>
       <p>The sky follows the real weather and time of day, with the sun and moon where they really are. It has a look for all 34 conditions Apple Weather reports, from clear to blizzard. The flag on the horizon is your destination.</p>
-      <p class="try">This is an interactive preview. Choose the weather and slide the time.</p>
+      <p class="try">This is an interactive preview. Choose the weather, slide the time, or pause it.</p>
     </div>
   </div>
   <div class="looks">
